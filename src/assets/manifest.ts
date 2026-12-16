@@ -17,6 +17,8 @@ let loading: Promise<Manifest> | null = null
 
 /** Resolve a manifest path (relative to the site root) against the Vite base. */
 export function assetUrl(path: string): string {
+  // A host that stores some files elsewhere (the Artifact build keeps GLBs as uploaded assets) lists them by absolute URL.
+  if (/^(https?:)?\/\//.test(path) || path.startsWith('/_blob/')) return path
   const base = import.meta.env.BASE_URL || './'
   const b = base.endsWith('/') ? base : base + '/'
   return b + path.replace(/^\/+/, '')
