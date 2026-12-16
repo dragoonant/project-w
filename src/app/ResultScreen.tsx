@@ -67,7 +67,7 @@ export function ResultScreen(): JSX.Element {
   const heroIds = Object.keys(campaign.heroes)
 
   return (
-    <div className="pw-result" data-testid="result" data-outcome={won ? 'victory' : 'defeat'}>
+    <div className="pw-result" data-testid="campaign-result" data-outcome={won ? 'victory' : 'defeat'}>
       <div className="pw-panel pw-result-card">
         <div className={`pw-banner ${won ? 'win' : 'lose'}`}>
           <span className="pw-lantern" aria-hidden="true" />

@@ -17,6 +17,8 @@ export interface DialogueBoxProps {
   skipLabel?: string
 }
 
+const blurFocus = (): void => { const a = document.activeElement; if (a instanceof HTMLElement) a.blur() }
+
 export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: DialogueBoxProps): JSX.Element {
   const [index, setIndex] = useState(0)
   const [shown, setShown] = useState(0)
@@ -68,7 +70,7 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent): void => {
-      if (e.key === 'Escape') { setBacklog(false); setConfirmSkip(false); return }
+      if (e.key === 'Escape') { setBacklog(false); setConfirmSkip(false); blurFocus(); return }
       if (e.key !== ' ' && e.key !== 'Enter') return
       const a = document.activeElement
       if (a && a.tagName === 'BUTTON') return
@@ -108,7 +110,7 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
             <h3 className="pw-title">Skip this scene?</h3>
             <p>You can read it again later from the backlog of the next scene, but this one will not repeat.</p>
             <div className="pw-row">
-              <button className="pw-btn" data-testid="skip-cancel" onClick={() => { audio.sfx('ui-cancel'); setConfirmSkip(false) }}>Keep reading</button>
+              <button className="pw-btn" data-testid="skip-cancel" onClick={() => { audio.sfx('ui-cancel'); setConfirmSkip(false); blurFocus() }}>Keep reading</button>
               <button className="pw-btn primary" data-testid="skip-confirm" onClick={() => { audio.sfx('ui-confirm'); finish() }}>Skip it</button>
             </div>
           </div>
@@ -116,7 +118,7 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
       )}
 
       {backlog && (
-        <div className="pw-dlg-modal" onClick={(e) => { stop(e); setBacklog(false) }}>
+        <div className="pw-dlg-modal" onClick={(e) => { stop(e); setBacklog(false); blurFocus() }}>
           <div className="pw-panel pw-dlg-backlog" role="dialog" aria-label="Backlog" onClick={stop} data-testid="backlog">
             <h3 className="pw-title">Backlog</h3>
             <div className="pw-dlg-backlog-list">
@@ -124,7 +126,7 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
                 <p key={i}><b>{l.speaker === 'narrator' ? '' : speakerName(l.speaker) + ': '}</b>{l.text}</p>
               ))}
             </div>
-            <div className="pw-row"><button className="pw-btn" onClick={() => { audio.sfx('ui-click'); setBacklog(false) }}>Close</button></div>
+            <div className="pw-row"><button className="pw-btn" onClick={() => { audio.sfx('ui-click'); setBacklog(false); blurFocus() }}>Close</button></div>
           </div>
         </div>
       )}

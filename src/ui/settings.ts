@@ -1,6 +1,6 @@
 // Player settings, persisted under 'pw-settings'.
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { createJSONStorage, persist } from 'zustand/middleware'
 
 export type AnimSpeed = 'normal' | 'fast' | 'instant'
 
@@ -13,6 +13,13 @@ export interface Settings {
   setMusicVol(v: number): void
   setSfxVol(v: number): void
   setVoiceVol(v: number): void
+}
+
+// Refused or full storage must never break the game.
+const safeStorage = {
+  getItem: (k: string): string | null => { try { return window.localStorage.getItem(k) } catch { return null } },
+  setItem: (k: string, v: string): void => { try { window.localStorage.setItem(k, v) } catch { /* ignore */ } },
+  removeItem: (k: string): void => { try { window.localStorage.removeItem(k) } catch { /* ignore */ } },
 }
 
 const clamp = (v: number): number => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0))
@@ -31,6 +38,7 @@ export const useSettings = create<Settings>()(
     }),
     {
       name: 'pw-settings',
+      storage: createJSONStorage(() => safeStorage),
       partialize: (s) => ({ animSpeed: s.animSpeed, musicVol: s.musicVol, sfxVol: s.sfxVol, voiceVol: s.voiceVol }),
     },
   ),

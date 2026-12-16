@@ -23,7 +23,7 @@
   background: linear-gradient(180deg, #fff3c9 0%, var(--pw-brass-light) 45%, var(--pw-brass) 70%, #fff0b8 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 3px 0 #4a2f06) drop-shadow(0 0 22px rgba(255, 180, 60, 0.55));
-  padding: 0 0.15em 0.08em;
+  padding: 0 0.15em 0.2em;
 }
 .pw-subtitle { font-family: var(--pw-font-title); font-style: italic; letter-spacing: 0.35em; text-transform: lowercase; color: var(--pw-amber-glow); margin-top: 4px; font-size: 1.05rem; }
 .pw-tagline { margin-top: 10px; color: #e6dcc0; font-size: 0.95rem; opacity: 0.9; max-width: 34em; }
@@ -139,7 +139,7 @@
 .pw-gold-table .total { border-top: 2px solid var(--pw-brass); padding-top: 6px; margin-top: 2px; font-family: var(--pw-font-title); font-size: 1.2rem; }
 .pw-result-heroes { display: grid; gap: 10px; margin-bottom: 10px; }
 .pw-result-hero { display: flex; gap: 12px; align-items: center; }
-.pw-result-hero > div { flex: 1; }
+.pw-result-hero > div:not(.pw-portrait) { flex: 1; }
 .pw-result-hero h3 { font-size: 1.05rem; }
 .pw-xp-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .pw-levelup { color: #a33a1a; font-weight: 800; animation: pw-flicker 0.8s infinite; }
@@ -159,3 +159,7 @@
   .pw-wordmark-row .pw-lantern { font-size: 1.7rem; }
   .pw-result-card { padding: 16px 14px 18px; }
 }
+
+.pw-credits .pw-wordmark-text { font-size: clamp(2.4rem, 8vw, 3.8rem); }
+.pw-credits-body { gap: 10px; padding-top: 28px; }
+.pw-credits .pw-tbc { margin-top: 10px; font-size: 2rem; }
