@@ -1,0 +1,25 @@
+{
+  "models": {
+    "rowan": {
+      "file": "assets/models/rowan.glb",
+      "height": 0.95,
+      "yaw": 0
+    },
+    "mirelle": {
+      "file": "assets/models/mirelle.glb",
+      "height": 0.95,
+      "yaw": 0
+    },
+    "osk": {
+      "file": "assets/models/osk.glb",
+      "height": 1.15,
+      "yaw": 0
+    }
+  },
+  "portraits": {},
+  "scenes": {},
+  "textures": {},
+  "music": {},
+  "sfx": {},
+  "voice": {}
+}
