@@ -1,0 +1,228 @@
+{
+ "id": "s2-thornwood",
+ "name": "Lanterns in the Thornwood",
+ "size": {
+  "w": 20,
+  "h": 14
+ },
+ "legend": {
+  ".": "plain",
+  "r": "road",
+  "B": "bridge",
+  "f": "forest",
+  "h": "hill",
+  ":": "ford",
+  "~": "river",
+  "#": "wall",
+  "_": "floor",
+  "G": "gate",
+  "c": "camp",
+  "K": "keep"
+ },
+ "rows": [
+  "ffffffffffff~fffffff",
+  "fffffffff..f~fffffff",
+  "fffffffff.ff~fffffff",
+  "ff..ffffffff~f......",
+  "ff.ff.......~f..hh..",
+  "fffff.......~f..hh..",
+  "fffff...hhh.~f.rrcrr",
+  "....f...hhh.~f.r....",
+  "....rrrrrrrrBrrr....",
+  "....r.......~f......",
+  "rrrrrfffffff:f......",
+  "....ffffffff~fffffff",
+  "....ffff..ff~fff..ff",
+  "....ffff.fff~fff.fff"
+ ],
+ "expectedLevel": 3,
+ "turnLimit": 20,
+ "reward": 600,
+ "boss": "sable",
+ "objectiveText": "Defeat Dame Sable Ulric",
+ "player": {
+  "heroes": [
+   {
+    "id": "rowan",
+    "tile": { "x": 2, "y": 10 },
+    "troopTiles": [
+     { "x": 3, "y": 10 },
+     { "x": 3, "y": 9 },
+     { "x": 3, "y": 11 },
+     { "x": 2, "y": 9 }
+    ]
+   },
+   {
+    "id": "mirelle",
+    "tile": { "x": 1, "y": 9 },
+    "troopTiles": [
+     { "x": 0, "y": 9 },
+     { "x": 1, "y": 8 },
+     { "x": 0, "y": 8 }
+    ]
+   },
+   {
+    "id": "osk",
+    "tile": { "x": 1, "y": 11 },
+    "troopTiles": [
+     { "x": 0, "y": 11 },
+     { "x": 0, "y": 12 },
+     { "x": 1, "y": 12 },
+     { "x": 2, "y": 12 }
+    ]
+   }
+  ]
+ },
+ "enemies": [
+  {
+   "id": "sergeant-1",
+   "commander": "sergeant",
+   "level": 2,
+   "tile": { "x": 9, "y": 4 },
+   "stance": "hold",
+   "troops": [
+    { "type": "bow", "tile": { "x": 8, "y": 4 } },
+    { "type": "bow", "tile": { "x": 10, "y": 4 } },
+    { "type": "pike", "tile": { "x": 9, "y": 3 } }
+   ]
+  },
+  {
+   "id": "sergeant-2",
+   "commander": "sergeant",
+   "level": 2,
+   "tile": { "x": 8, "y": 11 },
+   "stance": "hold",
+   "troops": [
+    { "type": "bow", "tile": { "x": 7, "y": 11 } },
+    { "type": "bow", "tile": { "x": 9, "y": 11 } },
+    { "type": "blade", "tile": { "x": 8, "y": 12 } }
+   ]
+  },
+  {
+   "id": "sable",
+   "commander": "sable",
+   "level": 3,
+   "tile": { "x": 18, "y": 8 },
+   "stance": "hold",
+   "troops": [
+    { "type": "rider", "tile": { "x": 17, "y": 8 } },
+    { "type": "rider", "tile": { "x": 18, "y": 7 } },
+    { "type": "rider", "tile": { "x": 18, "y": 9 } },
+    { "type": "rider", "tile": { "x": 17, "y": 7 } }
+   ]
+  }
+ ],
+ "recommendedLoadout": {
+  "rowan": [ "pike", "pike", "bow", "blade" ],
+  "mirelle": [ "bow", null, null ],
+  "osk": [ "pike", "blade", null, null ]
+ },
+ "triggers": [
+  {
+   "id": "s2-start",
+   "when": {
+    "turn": 1,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-start"
+    }
+   ]
+  },
+  {
+   "id": "s2-osk-advises",
+   "when": {
+    "turn": 2,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-osk-advises"
+    }
+   ]
+  },
+  {
+   "id": "s2-sable-rides",
+   "when": {
+    "turn": 3,
+    "phase": "enemy"
+   },
+   "once": true,
+   "do": [
+    {
+     "stance": {
+      "commander": "sable",
+      "to": "advance"
+     }
+    },
+    {
+     "script": "s2-sable-rides"
+    }
+   ]
+  },
+  {
+   "id": "s2-ambush",
+   "when": {
+    "playerEntersRegion": { "x": 5, "y": 4, "w": 7, "h": 6 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-ambush"
+    }
+   ]
+  },
+  {
+   "id": "s2-stream",
+   "when": {
+    "playerEntersRegion": { "x": 12, "y": 0, "w": 2, "h": 14 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-stream"
+    }
+   ]
+  },
+  {
+   "id": "s2-lantern-post",
+   "when": {
+    "playerEntersRegion": { "x": 15, "y": 3, "w": 5, "h": 5 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-lantern-post"
+    }
+   ]
+  },
+  {
+   "id": "s2-sergeant-1-down",
+   "when": {
+    "commanderDefeated": "sergeant-1"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-archers-broken"
+    }
+   ]
+  },
+  {
+   "id": "s2-sable-defeated",
+   "when": {
+    "commanderDefeated": "sable"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s2-sable-defeated"
+    }
+   ]
+  }
+ ],
+ "joins": []
+}

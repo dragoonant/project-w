@@ -1,0 +1,6 @@
+{
+  "blade": { "name": "Bladesmen", "at": 20, "df": 16, "mv": 4, "range": 1, "cost": 60,  "skins": { "player": "ald-blade", "enemy": "thw-blade" } },
+  "pike":  { "name": "Pikemen",   "at": 18, "df": 20, "mv": 3, "range": 1, "cost": 70,  "skins": { "player": "ald-pike",  "enemy": "thw-pike" } },
+  "rider": { "name": "Riders",    "at": 23, "df": 15, "mv": 6, "range": 1, "cost": 110, "skins": { "player": "ald-rider", "enemy": "thw-rider" } },
+  "bow":   { "name": "Archers",   "at": 17, "df": 12, "mv": 4, "range": 2, "cost": 90,  "skins": { "player": "ald-bow",   "enemy": "thw-bow" } }
+}

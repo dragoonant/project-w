@@ -1,0 +1,240 @@
+{
+ "id": "s3-harrowmere",
+ "name": "The Gate of Harrowmere",
+ "size": {
+  "w": 20,
+  "h": 16
+ },
+ "legend": {
+  ".": "plain",
+  "r": "road",
+  "B": "bridge",
+  "f": "forest",
+  "h": "hill",
+  ":": "ford",
+  "~": "river",
+  "#": "wall",
+  "_": "floor",
+  "G": "gate",
+  "c": "camp",
+  "K": "keep"
+ },
+ "rows": [
+  ".........###########",
+  ".........#_____#_KK#",
+  "ffff.fff.#_____#_KK#",
+  "ffff.fff.#_____#___#",
+  "ffff.fff.#_____##G##",
+  "ffff.....#_________#",
+  ".........h_________#",
+  ".........h_________#",
+  ".hhh.....#####G#####",
+  ".hhhhfff......r.....",
+  ".hhhffff..fff.r.fff.",
+  "....ffff..fff.r.fff.",
+  "......rrrrrrrrr.fff.",
+  "......r.........fff.",
+  "rrrrrrr.............",
+  "...................."
+ ],
+ "expectedLevel": 5,
+ "turnLimit": 24,
+ "reward": 0,
+ "boss": "morrow",
+ "objectiveText": "Defeat Warden-General Hesk Morrow",
+ "player": {
+  "heroes": [
+   {
+    "id": "rowan",
+    "tile": { "x": 3, "y": 13 },
+    "troopTiles": [
+     { "x": 4, "y": 13 },
+     { "x": 3, "y": 12 },
+     { "x": 2, "y": 13 },
+     { "x": 4, "y": 12 }
+    ]
+   },
+   {
+    "id": "mirelle",
+    "tile": { "x": 1, "y": 14 },
+    "troopTiles": [
+     { "x": 0, "y": 14 },
+     { "x": 1, "y": 13 },
+     { "x": 2, "y": 14 }
+    ]
+   },
+   {
+    "id": "osk",
+    "tile": { "x": 5, "y": 14 },
+    "troopTiles": [
+     { "x": 5, "y": 13 },
+     { "x": 6, "y": 14 },
+     { "x": 4, "y": 14 },
+     { "x": 6, "y": 13 }
+    ]
+   }
+  ]
+ },
+ "enemies": [
+  {
+   "id": "sergeant-1",
+   "commander": "sergeant",
+   "level": 3,
+   "tile": { "x": 14, "y": 8 },
+   "stance": "guard",
+   "troops": [
+    { "type": "pike", "tile": { "x": 13, "y": 9 } },
+    { "type": "pike", "tile": { "x": 14, "y": 9 } },
+    { "type": "pike", "tile": { "x": 15, "y": 9 } }
+   ]
+  },
+  {
+   "id": "sergeant-2",
+   "commander": "sergeant",
+   "level": 3,
+   "tile": { "x": 13, "y": 6 },
+   "stance": "guard",
+   "troops": [
+    { "type": "bow", "tile": { "x": 14, "y": 7 } },
+    { "type": "bow", "tile": { "x": 12, "y": 7 } },
+    { "type": "bow", "tile": { "x": 11, "y": 6 } }
+   ]
+  },
+  {
+   "id": "ysolt",
+   "commander": "ysolt",
+   "level": 4,
+   "tile": { "x": 13, "y": 3 },
+   "stance": "hold",
+   "troops": [
+    { "type": "blade", "tile": { "x": 12, "y": 3 } },
+    { "type": "pike", "tile": { "x": 14, "y": 3 } },
+    { "type": "bow", "tile": { "x": 13, "y": 4 } }
+   ]
+  },
+  {
+   "id": "morrow",
+   "commander": "morrow",
+   "level": 5,
+   "tile": { "x": 18, "y": 1 },
+   "stance": "hold",
+   "troops": [
+    { "type": "pike", "tile": { "x": 17, "y": 1 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "pike", "tile": { "x": 17, "y": 2 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "blade", "tile": { "x": 16, "y": 2 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "bow", "tile": { "x": 16, "y": 1 }, "elite": { "at": 2, "df": 2 } }
+   ]
+  }
+ ],
+ "recommendedLoadout": {
+  "rowan": [ "pike", "bow", "blade", "blade" ],
+  "mirelle": [ "bow", "bow", null ],
+  "osk": [ "rider", "pike", null, null ]
+ },
+ "triggers": [
+  {
+   "id": "s3-start",
+   "when": {
+    "turn": 1,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-start"
+    }
+   ]
+  },
+  {
+   "id": "s3-breach-found",
+   "when": {
+    "playerEntersRegion": { "x": 4, "y": 5, "w": 6, "h": 4 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-breach-found"
+    }
+   ]
+  },
+  {
+   "id": "s3-gate-reached",
+   "when": {
+    "playerEntersRegion": { "x": 11, "y": 9, "w": 7, "h": 4 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-gate-reached"
+    }
+   ]
+  },
+  {
+   "id": "s3-court-entered",
+   "when": {
+    "playerEntersRegion": { "x": 10, "y": 1, "w": 9, "h": 7 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-court-entered"
+    },
+    {
+     "spawn": {
+      "leader": "ysolt",
+      "troops": [
+       { "type": "bow", "tile": { "x": 11, "y": 2 } }
+      ]
+     }
+    },
+    {
+     "stance": {
+      "commander": "morrow",
+      "to": "advance"
+     }
+    },
+    {
+     "script": "s3-morrow-descends"
+    }
+   ]
+  },
+  {
+   "id": "s3-ysolt-taunts",
+   "when": {
+    "turn": 6,
+    "phase": "enemy"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-ysolt-taunts"
+    }
+   ]
+  },
+  {
+   "id": "s3-ysolt-withdraws",
+   "when": {
+    "commanderDefeated": "ysolt"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-ysolt-withdraws"
+    }
+   ]
+  },
+  {
+   "id": "s3-morrow-defeated",
+   "when": {
+    "commanderDefeated": "morrow"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s3-morrow-defeated"
+    }
+   ]
+  }
+ ],
+ "joins": []
+}

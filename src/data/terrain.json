@@ -1,0 +1,14 @@
+{
+  "plain":  { "name": "Plain",  "foot": 1, "rider": 1, "defense": 0,  "heals": false },
+  "road":   { "name": "Road",   "foot": 1, "rider": 1, "defense": 0,  "heals": false },
+  "bridge": { "name": "Bridge", "foot": 1, "rider": 1, "defense": 0,  "heals": false },
+  "forest": { "name": "Forest", "foot": 2, "rider": 3, "defense": 4,  "heals": false },
+  "hill":   { "name": "Hill",   "foot": 2, "rider": 2, "defense": 3,  "heals": false },
+  "ford":   { "name": "Ford",   "foot": 3, "rider": 3, "defense": -3, "heals": false },
+  "river":  { "name": "River",  "foot": null, "rider": null, "defense": 0, "heals": false },
+  "wall":   { "name": "Wall",   "foot": null, "rider": null, "defense": 0, "heals": false },
+  "floor":  { "name": "Court floor", "foot": 1, "rider": 1, "defense": 0, "heals": false },
+  "gate":   { "name": "Gate",   "foot": 1, "rider": 1, "defense": 2,  "heals": false },
+  "camp":   { "name": "Camp",   "foot": 1, "rider": 1, "defense": 2,  "heals": true },
+  "keep":   { "name": "Keep",   "foot": 1, "rider": 1, "defense": 5,  "heals": true }
+}

@@ -1,0 +1,10 @@
+{
+  "rowan":    { "name": "Rowan Hale",       "type": "blade", "at": 27, "df": 23, "mv": 5, "range": 1, "commandRange": 3, "aura": { "at": 4, "df": 3 }, "mp": 3, "spells": ["rallying-cry"], "slots": 4, "side": "player" },
+  "mirelle":  { "name": "Mirelle Sunvane",  "type": "mage",  "at": 18, "df": 16, "mv": 4, "range": 1, "commandRange": 3, "aura": { "at": 2, "df": 2 }, "mp": 6, "spells": ["firebolt", "mend"], "slots": 3, "side": "player" },
+  "osk":      { "name": "Osk Brandel",      "type": "rider", "at": 28, "df": 20, "mv": 7, "range": 1, "commandRange": 2, "aura": { "at": 5, "df": 2 }, "mp": 0, "spells": [], "slots": 4, "side": "player" },
+  "brack":    { "name": "Captain Dolf Brack", "type": "blade", "at": 24, "df": 20, "mv": 4, "range": 1, "commandRange": 2, "aura": { "at": 3, "df": 2 }, "mp": 0, "spells": [], "slots": 4, "side": "enemy" },
+  "sergeant": { "name": "Host Sergeant",    "type": "blade", "at": 22, "df": 18, "mv": 4, "range": 1, "commandRange": 2, "aura": { "at": 2, "df": 2 }, "mp": 0, "spells": [], "slots": 3, "side": "enemy" },
+  "sable":    { "name": "Dame Sable Ulric", "type": "rider", "at": 28, "df": 21, "mv": 7, "range": 1, "commandRange": 3, "aura": { "at": 4, "df": 3 }, "mp": 0, "spells": [], "slots": 4, "side": "enemy" },
+  "ysolt":    { "name": "Thornseer Ysolt",  "type": "mage",  "at": 19, "df": 17, "mv": 4, "range": 1, "commandRange": 3, "aura": { "at": 2, "df": 3 }, "mp": 6, "spells": ["briar-lash"], "slots": 3, "side": "enemy" },
+  "morrow":   { "name": "Warden-General Hesk Morrow", "type": "pike", "at": 30, "df": 26, "mv": 4, "range": 1, "commandRange": 3, "aura": { "at": 5, "df": 4 }, "mp": 0, "spells": [], "slots": 4, "side": "enemy" }
+}

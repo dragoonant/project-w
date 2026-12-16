@@ -1,0 +1,153 @@
+{
+  "tuning": {
+    "type": "object",
+    "required": ["unit", "clash", "mp", "heal", "xp", "gold", "ai", "sim"],
+    "additionalProperties": { "type": "object", "additionalProperties": { "type": "number" } }
+  },
+  "terrain": {
+    "type": "object",
+    "minProperties": 1,
+    "additionalProperties": {
+      "type": "object",
+      "required": ["name", "foot", "rider", "defense", "heals"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "foot": { "type": ["integer", "null"], "minimum": 1 },
+        "rider": { "type": ["integer", "null"], "minimum": 1 },
+        "defense": { "type": "integer" },
+        "heals": { "type": "boolean" }
+      }
+    }
+  },
+  "units": {
+    "type": "object",
+    "required": ["blade", "pike", "rider", "bow"],
+    "additionalProperties": false,
+    "patternProperties": {
+      "^(blade|pike|rider|bow)$": {
+        "type": "object",
+        "required": ["name", "at", "df", "mv", "range", "cost", "skins"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string" },
+          "at": { "type": "integer", "minimum": 1 },
+          "df": { "type": "integer", "minimum": 1 },
+          "mv": { "type": "integer", "minimum": 1 },
+          "range": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "cost": { "type": "integer", "minimum": 1 },
+          "skins": { "type": "object", "required": ["player", "enemy"], "properties": { "player": { "type": "string" }, "enemy": { "type": "string" } }, "additionalProperties": false }
+        }
+      }
+    }
+  },
+  "commanders": {
+    "type": "object",
+    "minProperties": 1,
+    "additionalProperties": {
+      "type": "object",
+      "required": ["name", "type", "at", "df", "mv", "range", "commandRange", "aura", "mp", "spells", "slots", "side"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "enum": ["blade", "pike", "rider", "bow", "mage"] },
+        "at": { "type": "integer" }, "df": { "type": "integer" }, "mv": { "type": "integer", "minimum": 1 }, "range": { "type": "integer", "minimum": 1 },
+        "commandRange": { "type": "integer", "minimum": 1 },
+        "aura": { "type": "object", "required": ["at", "df"], "properties": { "at": { "type": "integer" }, "df": { "type": "integer" } }, "additionalProperties": false },
+        "mp": { "type": "integer", "minimum": 0 },
+        "spells": { "type": "array", "items": { "type": "string" } },
+        "slots": { "type": "integer", "minimum": 0, "maximum": 6 },
+        "side": { "enum": ["player", "enemy"] }
+      }
+    }
+  },
+  "spells": {
+    "type": "object",
+    "minProperties": 1,
+    "additionalProperties": {
+      "type": "object",
+      "required": ["name", "cost", "range", "target", "effect"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string" },
+        "cost": { "type": "integer", "minimum": 0 },
+        "range": { "type": "integer", "minimum": 0 },
+        "target": { "enum": ["enemy", "ally", "self"] },
+        "effect": {
+          "oneOf": [
+            { "type": "object", "required": ["kind", "base", "levelDiv", "roll"], "additionalProperties": false, "properties": { "kind": { "const": "damage" }, "base": { "type": "integer" }, "levelDiv": { "type": "integer", "minimum": 1 }, "roll": { "type": "integer", "minimum": 0 } } },
+            { "type": "object", "required": ["kind", "amount"], "additionalProperties": false, "properties": { "kind": { "const": "heal" }, "amount": { "type": "integer", "minimum": 1 } } },
+            { "type": "object", "required": ["kind", "amount"], "additionalProperties": false, "properties": { "kind": { "const": "healTroops" }, "amount": { "type": "integer", "minimum": 1 } } }
+          ]
+        }
+      }
+    }
+  },
+  "stage": {
+    "type": "object",
+    "required": ["id", "name", "size", "legend", "rows", "turnLimit", "reward", "boss", "objectiveText", "player", "enemies", "recommendedLoadout", "triggers", "joins", "expectedLevel"],
+    "additionalProperties": false,
+    "$defs": {
+      "pos": { "type": "object", "required": ["x", "y"], "additionalProperties": false, "properties": { "x": { "type": "integer" }, "y": { "type": "integer" } } },
+      "troopType": { "enum": ["blade", "pike", "rider", "bow"] },
+      "troop": {
+        "type": "object", "required": ["type", "tile"], "additionalProperties": false,
+        "properties": {
+          "type": { "$ref": "#/$defs/troopType" }, "tile": { "$ref": "#/$defs/pos" },
+          "elite": { "type": "object", "required": ["at", "df"], "additionalProperties": false, "properties": { "at": { "type": "integer" }, "df": { "type": "integer" } } }
+        }
+      },
+      "enemy": {
+        "type": "object", "required": ["id", "commander", "level", "tile", "stance", "troops"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string" }, "commander": { "type": "string" }, "level": { "type": "integer", "minimum": 1, "maximum": 10 },
+          "tile": { "$ref": "#/$defs/pos" }, "stance": { "enum": ["advance", "hold", "guard"] }, "waypoint": { "$ref": "#/$defs/pos" },
+          "troops": { "type": "array", "items": { "$ref": "#/$defs/troop" } }
+        }
+      }
+    },
+    "properties": {
+      "id": { "type": "string" },
+      "name": { "type": "string" },
+      "size": { "type": "object", "required": ["w", "h"], "properties": { "w": { "type": "integer", "minimum": 4 }, "h": { "type": "integer", "minimum": 4 } }, "additionalProperties": false },
+      "legend": { "type": "object", "additionalProperties": { "type": "string" } },
+      "rows": { "type": "array", "items": { "type": "string" } },
+      "turnLimit": { "type": "integer", "minimum": 1 },
+      "reward": { "type": "integer", "minimum": 0 },
+      "boss": { "type": "string" },
+      "objectiveText": { "type": "string" },
+      "expectedLevel": { "type": "integer", "minimum": 1, "maximum": 10 },
+      "player": {
+        "type": "object", "required": ["heroes"], "additionalProperties": false,
+        "properties": { "heroes": { "type": "array", "minItems": 1, "items": {
+          "type": "object", "required": ["id", "tile", "troopTiles"], "additionalProperties": false,
+          "properties": { "id": { "type": "string" }, "tile": { "$ref": "#/$defs/pos" }, "troopTiles": { "type": "array", "items": { "$ref": "#/$defs/pos" } }, "reserve": { "type": "boolean" } }
+        } } }
+      },
+      "enemies": { "type": "array", "items": { "$ref": "#/$defs/enemy" } },
+      "recommendedLoadout": { "type": "object", "additionalProperties": { "type": "array", "items": { "oneOf": [{ "$ref": "#/$defs/troopType" }, { "type": "null" }] } } },
+      "joins": { "type": "array", "items": { "type": "object", "required": ["hero", "levelOffset"], "additionalProperties": false, "properties": { "hero": { "type": "string" }, "levelOffset": { "type": "integer" } } } },
+      "triggers": { "type": "array", "items": {
+        "type": "object", "required": ["id", "when", "once", "do"], "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^s[1-9]-[a-z0-9-]+$" },
+          "once": { "const": true },
+          "when": { "oneOf": [
+            { "type": "object", "required": ["turn", "phase"], "additionalProperties": false, "properties": { "turn": { "type": "integer", "minimum": 1 }, "phase": { "enum": ["player", "enemy"] } } },
+            { "type": "object", "required": ["commanderDefeated"], "additionalProperties": false, "properties": { "commanderDefeated": { "type": "string" } } },
+            { "type": "object", "required": ["playerEntersRegion"], "additionalProperties": false, "properties": { "playerEntersRegion": { "type": "object", "required": ["x", "y", "w", "h"], "additionalProperties": false, "properties": { "x": { "type": "integer" }, "y": { "type": "integer" }, "w": { "type": "integer", "minimum": 1 }, "h": { "type": "integer", "minimum": 1 } } } } }
+          ] },
+          "do": { "type": "array", "minItems": 1, "items": { "oneOf": [
+            { "type": "object", "required": ["script"], "additionalProperties": false, "properties": { "script": { "type": "string", "pattern": "^s[1-9]-[a-z0-9-]+$" } } },
+            { "type": "object", "required": ["stance"], "additionalProperties": false, "properties": { "stance": { "type": "object", "required": ["commander", "to"], "additionalProperties": false, "properties": { "commander": { "type": "string" }, "to": { "enum": ["advance", "hold", "guard"] } } } } },
+            { "type": "object", "required": ["spawnReserve"], "additionalProperties": false, "properties": { "spawnReserve": { "type": "string" } } },
+            { "type": "object", "required": ["spawn"], "additionalProperties": false, "properties": { "spawn": { "oneOf": [
+              { "type": "object", "required": ["group"], "additionalProperties": false, "properties": { "group": { "$ref": "#/$defs/enemy" } } },
+              { "type": "object", "required": ["leader", "troops"], "additionalProperties": false, "properties": { "leader": { "type": "string" }, "troops": { "type": "array", "items": { "$ref": "#/$defs/troop" } } } }
+            ] } } }
+          ] } }
+        }
+      } }
+    }
+  }
+}

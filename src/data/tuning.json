@@ -1,0 +1,21 @@
+{
+  "unit": { "maxStrength": 10 },
+  "clash": {
+    "base": 4.0, "spread": 25, "ratioMin": 0.3, "ratioMax": 2.0, "rollMin": 0.85, "rollMax": 1.15,
+    "counter": 0.8, "minInitiator": 1, "triAdvantage": 1.35, "triDisadvantage": 0.75, "vsBowMelee": 1.25
+  },
+  "mp": { "regen": 1 },
+  "heal": { "besideCommander": 3, "site": 2, "rally": 3 },
+  "xp": {
+    "perLoss": 4, "perTroopLoss": 2, "destroySquad": 10, "defeatCommander": 40,
+    "perLevel": 100, "maxLevel": 10, "atPerLevel": 2, "dfPerLevel": 1, "mpPerLevel": 1
+  },
+  "gold": { "start": 420, "perSurvivingSquad": 15 },
+  "ai": {
+    "wakeRange": 5, "stallCap": 400,
+    "wInflict": 1.0, "wTaken": 0.8, "killBonus": 2.5, "commanderValue": 2.0, "bossValue": 3.0, "rowanValue": 2.5,
+    "approach": 0.35, "inRange": 1.2, "risk": 0.12, "terrain": 0.12, "retreatBelow": 4, "healSeek": 0.6,
+    "cohesion": 0.25, "rowanPull": 0.12, "rallyValue": 0.9, "mendValue": 1.0, "castCost": 0.15, "candidates": 5, "botCaution": 1.5
+  },
+  "sim": { "maxTurnsSlack": 2, "saveCheckEvery": 5 }
+}

@@ -1,0 +1,6 @@
+{
+  "firebolt":     { "name": "Firebolt",     "cost": 2, "range": 4, "target": "enemy", "effect": { "kind": "damage", "base": 3, "levelDiv": 2, "roll": 1 } },
+  "mend":         { "name": "Mend",         "cost": 2, "range": 3, "target": "ally",  "effect": { "kind": "heal", "amount": 4 } },
+  "rallying-cry": { "name": "Rallying Cry", "cost": 3, "range": 0, "target": "self",  "effect": { "kind": "healTroops", "amount": 2 } },
+  "briar-lash":   { "name": "Briar Lash",   "cost": 2, "range": 3, "target": "enemy", "effect": { "kind": "damage", "base": 2, "levelDiv": 2, "roll": 1 } }
+}

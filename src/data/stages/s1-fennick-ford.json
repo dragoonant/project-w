@@ -1,0 +1,196 @@
+{
+ "id": "s1-fennick-ford",
+ "name": "The Toll at Fennick Ford",
+ "size": {
+  "w": 16,
+  "h": 12
+ },
+ "legend": {
+  ".": "plain",
+  "r": "road",
+  "B": "bridge",
+  "f": "forest",
+  "h": "hill",
+  ":": "ford",
+  "~": "river",
+  "#": "wall",
+  "_": "floor",
+  "G": "gate",
+  "c": "camp",
+  "K": "keep"
+ },
+ "rows": [
+  "f.....h~~h.....f",
+  ".f.....~~....ff.",
+  ".......~~.f.....",
+  ".....h.~~..h....",
+  ".....c.~~.......",
+  "rrrrrrrBBrrrrrrr",
+  ".ff..c.~~...fff.",
+  ".fff...~~..fff..",
+  "..f....~~..ff...",
+  ".......::.......",
+  ".......~~.....hh",
+  "f......~~......f"
+ ],
+ "expectedLevel": 1,
+ "turnLimit": 16,
+ "reward": 450,
+ "boss": "brack",
+ "objectiveText": "Defeat Captain Dolf Brack",
+ "player": {
+  "heroes": [
+   {
+    "id": "rowan",
+    "tile": { "x": 5, "y": 5 },
+    "troopTiles": [
+     { "x": 6, "y": 5 },
+     { "x": 6, "y": 4 },
+     { "x": 6, "y": 6 },
+     { "x": 4, "y": 5 }
+    ]
+   },
+   {
+    "id": "mirelle",
+    "tile": { "x": 1, "y": 5 },
+    "troopTiles": [
+     { "x": 0, "y": 5 },
+     { "x": 1, "y": 4 },
+     { "x": 1, "y": 6 }
+    ],
+    "reserve": true
+   }
+  ]
+ },
+ "enemies": [
+  {
+   "id": "brack",
+   "commander": "brack",
+   "level": 2,
+   "tile": { "x": 12, "y": 5 },
+   "stance": "advance",
+   "troops": [
+    { "type": "pike", "tile": { "x": 10, "y": 5 } },
+    { "type": "blade", "tile": { "x": 10, "y": 4 } },
+    { "type": "blade", "tile": { "x": 10, "y": 6 } },
+    { "type": "pike", "tile": { "x": 11, "y": 5 } }
+   ]
+  },
+  {
+   "id": "sergeant-1",
+   "commander": "sergeant",
+   "level": 1,
+   "tile": { "x": 13, "y": 9 },
+   "stance": "advance",
+   "waypoint": { "x": 6, "y": 9 },
+   "troops": [
+    { "type": "blade", "tile": { "x": 12, "y": 9 } },
+    { "type": "bow", "tile": { "x": 13, "y": 8 } },
+    { "type": "bow", "tile": { "x": 13, "y": 10 } }
+   ]
+  }
+ ],
+ "recommendedLoadout": {
+  "rowan": [ "pike", "bow", "bow", "blade" ],
+  "mirelle": [ "blade", null, null ]
+ },
+ "triggers": [
+  {
+   "id": "s1-start",
+   "when": {
+    "turn": 1,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s1-start"
+    }
+   ]
+  },
+  {
+   "id": "s1-mirelle-arrives",
+   "when": {
+    "turn": 2,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "spawnReserve": "mirelle"
+    },
+    {
+     "script": "s1-mirelle-arrives"
+    }
+   ]
+  },
+  {
+   "id": "s1-ford-sighted",
+   "when": {
+    "turn": 3,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s1-ford-sighted"
+    }
+   ]
+  },
+  {
+   "id": "s1-crossing",
+   "when": {
+    "playerEntersRegion": { "x": 9, "y": 0, "w": 7, "h": 12 }
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s1-crossing"
+    }
+   ]
+  },
+  {
+   "id": "s1-dusk",
+   "when": {
+    "turn": 12,
+    "phase": "player"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s1-dusk"
+    }
+   ]
+  },
+  {
+   "id": "s1-ford-held",
+   "when": {
+    "commanderDefeated": "sergeant-1"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s1-ford-held"
+    }
+   ]
+  },
+  {
+   "id": "s1-brack-defeated",
+   "when": {
+    "commanderDefeated": "brack"
+   },
+   "once": true,
+   "do": [
+    {
+     "script": "s1-brack-defeated"
+    }
+   ]
+  }
+ ],
+ "joins": [
+  {
+   "hero": "osk",
+   "levelOffset": 0
+  }
+ ]
+}
