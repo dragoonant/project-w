@@ -1,0 +1,97 @@
+/* "A lamplit war-game on a cartographer's table": parchment panels with brass edges, lantern amber on deep indigo. */
+:root {
+  --pw-parchment: #f4e4bf;
+  --pw-parchment-2: #e8d09a;
+  --pw-parchment-shade: #d3b676;
+  --pw-ink: #2b2250;
+  --pw-ink-soft: #5b4f7d;
+  --pw-brass: #b8862b;
+  --pw-brass-light: #e6bb5e;
+  --pw-brass-dark: #7a5614;
+  --pw-amber: #ffb43c;
+  --pw-amber-glow: #ffd98a;
+  --pw-indigo: #15123a;
+  --pw-indigo-2: #231d58;
+  --pw-indigo-3: #34297a;
+  --pw-red: #b8453a;
+  --pw-green: #3f7a4a;
+  --pw-font-title: 'Palatino Linotype', 'Book Antiqua', Palatino, 'URW Palladio L', Georgia, 'Times New Roman', serif;
+  --pw-font-body: 'Trebuchet MS', 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+  --pw-radius: 14px;
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: radial-gradient(ellipse at 50% 20%, var(--pw-indigo-3) 0%, var(--pw-indigo-2) 40%, var(--pw-indigo) 100%) fixed;
+  color: var(--pw-parchment);
+  font-family: var(--pw-font-body);
+  font-size: 16px;
+  line-height: 1.4;
+  overflow: hidden;
+}
+*, *::before, *::after { box-sizing: border-box; }
+
+.pw-title {
+  font-family: var(--pw-font-title);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin: 0;
+}
+
+.pw-panel {
+  position: relative;
+  color: var(--pw-ink);
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(255, 255, 255, 0.45), transparent 60%),
+    linear-gradient(180deg, var(--pw-parchment) 0%, var(--pw-parchment-2) 100%);
+  border: 3px solid var(--pw-brass);
+  border-radius: var(--pw-radius);
+  box-shadow: 0 0 0 2px var(--pw-brass-dark), 0 8px 24px rgba(5, 3, 25, 0.55), inset 0 0 0 2px rgba(255, 244, 200, 0.7), inset 0 0 28px rgba(122, 86, 20, 0.28);
+}
+.pw-panel > .pw-title { color: var(--pw-ink); }
+
+.pw-btn {
+  font-family: var(--pw-font-title);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--pw-ink);
+  background: linear-gradient(180deg, var(--pw-parchment) 0%, var(--pw-parchment-shade) 100%);
+  border: 2px solid var(--pw-brass);
+  border-radius: 12px;
+  padding: 0.55em 1.2em;
+  min-height: 44px;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--pw-brass-dark), 0 5px 10px rgba(5, 3, 25, 0.4);
+  transition: transform 0.08s, filter 0.12s, box-shadow 0.12s;
+}
+.pw-btn:hover:not(:disabled) { filter: brightness(1.08); transform: translateY(-1px); }
+.pw-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 0 0 var(--pw-brass-dark); }
+.pw-btn:focus-visible { outline: 3px solid var(--pw-amber); outline-offset: 2px; }
+.pw-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.pw-btn.primary {
+  color: #3a1d00;
+  background: linear-gradient(180deg, #ffd479 0%, var(--pw-amber) 60%, #e58f14 100%);
+  border-color: var(--pw-brass-dark);
+  box-shadow: 0 2px 0 var(--pw-brass-dark), 0 0 18px rgba(255, 180, 60, 0.45), 0 5px 10px rgba(5, 3, 25, 0.4);
+}
+.pw-btn.ghost {
+  color: var(--pw-parchment);
+  background: rgba(21, 18, 58, 0.55);
+  border-color: rgba(230, 187, 94, 0.7);
+  box-shadow: 0 3px 8px rgba(5, 3, 25, 0.4);
+}
+.pw-btn.small { font-size: 0.9rem; padding: 0.3em 0.8em; min-height: 36px; }
+
+.pw-lantern {
+  display: inline-block;
+  width: 0.9em; height: 1.25em;
+  background: radial-gradient(ellipse at 50% 55%, #fff3c4 0 22%, var(--pw-amber) 55%, #c26a10 100%);
+  border: 2px solid var(--pw-brass-dark);
+  border-radius: 40% 40% 30% 30%;
+  box-shadow: 0 0 14px 3px rgba(255, 180, 60, 0.7);
+  vertical-align: -0.15em;
+}
+
+@keyframes pw-fade-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pw-flicker { 0%, 100% { opacity: 1; } 45% { opacity: 0.86; } 60% { opacity: 0.95; } }

@@ -1,0 +1,300 @@
+{
+  "speakers": {
+    "narrator": { "name": "Narrator" },
+    "rowan": { "name": "Rowan Hale" },
+    "mirelle": { "name": "Mirelle Sunvane" },
+    "osk": { "name": "Osk Brandel" },
+    "brack": { "name": "Captain Dolf Brack" },
+    "sergeant": { "name": "Host Sergeant" },
+    "sable": { "name": "Dame Sable Ulric" },
+    "ysolt": { "name": "Thornseer Ysolt" },
+    "morrow": { "name": "Warden-General Morrow" },
+    "tam": { "name": "Tam" },
+    "lookout": { "name": "Lookout" }
+  },
+  "scenes": {
+    "prologue": {
+      "bg": "prologue",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "voice": "nar-prologue", "text": "In the Tessel Reach, the lanterns keep the roads. Where their light falls, the fields are sweet and travellers come home. Where it fails, the Gloam comes in. This autumn, across the river, the lanterns of the Thornwood began to go dark." },
+        { "speaker": "narrator", "text": "On the Aldermere side, nobody spoke of it. But at every crossroads, people counted the lamps anyway." },
+        { "speaker": "tam", "text": "Captain? The lamp on the east road is down to a bean again." },
+        { "speaker": "rowan", "text": "Then trim the wick, Tam." },
+        { "speaker": "tam", "text": "I did, sir. It isn't the wick. It's the lantern. It's tired." },
+        { "speaker": "rowan", "mood": "stubborn", "text": "Lanterns do not get tired." },
+        { "speaker": "tam", "text": "Tell that to the lantern." },
+        { "speaker": "rowan", "text": "Tam, I have been a banner-captain for seven days. I have three orders. Hold the ford. Keep the toll. Keep the lamp lit." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Three orders. How hard can that be?" },
+        { "speaker": "narrator", "text": "It is a law of the Tessel Reach that whoever asks that question is answered before breakfast." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Hold on a little longer, old friend. While I'm on this bridge, nobody puts you out." },
+        { "speaker": "narrator", "text": "The lantern flickered. It did not promise anything back." }
+      ]
+    },
+    "s1-before": {
+      "bg": "s1-fennick-ford",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "voice": "nar-s1", "text": "Fennick Ford. One bridge, one toll house, one lantern, and a captain sworn in only a week ago. At dawn, green banners came down to the water." },
+        { "speaker": "brack", "text": "Captain of the ford! I am Dolf Brack, of the Verdant Host. By order of the Thornwood Compact, this bridge is ours." },
+        { "speaker": "rowan", "mood": "stubborn", "text": "By whose order is it yours? It has a toll house. It has a toll." },
+        { "speaker": "brack", "text": "I have two hundred men behind me and a bad knee. Please do not make me argue the point." },
+        { "speaker": "rowan", "text": "The toll is one copper a head. Two for the pikes." },
+        { "speaker": "tam", "text": "Captain, that's the price for a cart." },
+        { "speaker": "rowan", "text": "Then they can pay for a cart, Tam." },
+        { "speaker": "brack", "mood": "tired", "text": "Son, I have a boy at home who talks exactly like you. Stand aside. Nobody has to die on a bridge." },
+        { "speaker": "rowan", "mood": "earnest", "text": "I swore on this bridge a week ago. I mean to hold it a good deal longer than a week." },
+        { "speaker": "brack", "text": "Then you have until the horn. Think about it." },
+        { "speaker": "tam", "text": "Captain. Behind us, the Ford lantern is guttering again. If we lose the bridge, we lose its light. And the farms between here and Aldermere sit in the dark." },
+        { "speaker": "rowan", "text": "I sent a rider to the Wardens at midnight. Whoever they send had better hurry." },
+        { "speaker": "tam", "text": "And if they don't?" },
+        { "speaker": "rowan", "mood": "stubborn", "text": "Then we hold the bridge with what we have. Form the company, Tam. We were never going to move." }
+      ]
+    },
+    "s1-after": {
+      "bg": "s1-fennick-ford",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "text": "The green line did not rout. It sat down in the road, as men do who have been walking for three weeks and were told it would be quick." },
+        { "speaker": "rowan", "text": "Ours is dying, you said. Explain." },
+        { "speaker": "brack", "mood": "tired", "text": "Forty-one lanterns in the Thornwood, Captain. Dark, by the last count. Then my wife's village. Then the lamp over my own door." },
+        { "speaker": "rowan", "text": "You could have asked for help." },
+        { "speaker": "brack", "text": "We did. Twice. The Wardens sent a very polite letter about procedure." },
+        { "speaker": "mirelle", "mood": "wry", "text": "That sounds like us. I wish I could say it didn't." },
+        { "speaker": "mirelle", "text": "Rowan, come and look at this. The Ford lantern. Clean cut, all the way round." },
+        { "speaker": "rowan", "text": "The flame-core. Who lifts out a flame-core?" },
+        { "speaker": "mirelle", "text": "Someone who has done it before. It takes three people and a very steady hand. Without it, the lantern lasts three days. After that, the Gloam walks up the road." },
+        { "speaker": "brack", "text": "Riders. Black ones. They crossed at the south ford while your eyes were on my pikes. On my word, I did not know." },
+        { "speaker": "rowan", "mood": "angry", "text": "Then we were the diversion. All of this, for a distraction." },
+        { "speaker": "brack", "text": "I was a distraction too, if it helps. It does not help. I know." },
+        { "speaker": "rowan", "text": "Where would they take it?" },
+        { "speaker": "brack", "text": "Into the Thornwood, to Dame Sable's riders. Be careful with her. She is proud, and she is good, and she has never lost a race." },
+        { "speaker": "mirelle", "text": "Then we shall be rude and win one. Captain Brack, can you hold the ford until we are back?" },
+        { "speaker": "brack", "mood": "tired", "text": "I will hold the bridge for whoever's lantern burns. That is all that is left of my orders." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Then the lantern is what we fight for, Mirelle. Not the bridge. The lantern. Let's get it back." }
+      ]
+    },
+    "s2-before": {
+      "bg": "s2-thornwood",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "voice": "nar-s2", "text": "The riders took the heart of the Ford's lantern and fled into the Thornwood, where the old trees swallow the road and the light alike." },
+        { "speaker": "mirelle", "mood": "wry", "text": "The Thornwood. Where the maps stop being confident." },
+        { "speaker": "rowan", "text": "You've been here before?" },
+        { "speaker": "mirelle", "text": "Once. I was nine, and lost for two days. A very formative two days." },
+        { "speaker": "rowan", "text": "Can we track riders through a forest?" },
+        { "speaker": "mirelle", "text": "We follow the cold. Wherever the Gloam is thicker, the core has passed. Every lantern here has gone dark behind them." },
+        { "speaker": "osk", "text": "Stand easy, the pair of you, before somebody puts an arrow in a friend." },
+        { "speaker": "rowan", "text": "Who goes there?" },
+        { "speaker": "osk", "mood": "gruff", "text": "Osk Brandel, road-marshal of horse. The Wardens sent word you'd want someone who knows the Thornwood road." },
+        { "speaker": "rowan", "text": "I was told the marshal had retired." },
+        { "speaker": "osk", "text": "So was I. Nobody told my knees." },
+        { "speaker": "osk", "mood": "gruff", "text": "Twelve years ago I rode beside the lady who leads those riders. Sable Ulric. She taught me half of what I know about cavalry. I mean to return the favour." },
+        { "speaker": "mirelle", "text": "So you know how she rides." },
+        { "speaker": "osk", "text": "Hard, on the road. Never in the trees. Trees are for archers, she says. And she will find you in the open." },
+        { "speaker": "rowan", "text": "Thirty-eight lanterns dark since the Ford, Mirelle said. We do not have a week to be clever." },
+        { "speaker": "mirelle", "text": "We have until the core goes out. After that, the Ford goes dark for good, and so does every farm behind it." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Then we ride." }
+      ]
+    },
+    "s2-after": {
+      "bg": "s2-thornwood",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "text": "The ruined lantern-post stood at the road's end, black stone and a single, stubborn thread of light." },
+        { "speaker": "osk", "text": "You still lead with the left, Sable." },
+        { "speaker": "sable", "mood": "proud", "text": "And you still talk during a charge, Brandel. Twelve years, and nothing improved." },
+        { "speaker": "mirelle", "text": "You did not throw it away. You could have." },
+        { "speaker": "sable", "text": "I am a soldier, not a vandal. I was told it would feed the great flame at Harrowmere. I was told a good many things." },
+        { "speaker": "rowan", "text": "Harrowmere? That is Aldermere's border keep." },
+        { "speaker": "sable", "mood": "grave", "text": "Warden-General Morrow took it three nights ago. He means to draw down the Great Lantern's fire and carry it east, into the Thornwood, in a cart." },
+        { "speaker": "mirelle", "mood": "grave", "text": "In a cart." },
+        { "speaker": "sable", "text": "Thornseer Ysolt swears it can be done. She has told the General the flame can be carried home." },
+        { "speaker": "mirelle", "text": "It cannot. A great flame moved is a flame killed. It will die on the road, and every lantern in the Reach will die with it. Both sides of the river." },
+        { "speaker": "sable", "text": "Then she has lied to him. Or to me. Or to both of us." },
+        { "speaker": "osk", "text": "Come with us, Sable. You never did like taking orders from men who cannot read a map." },
+        { "speaker": "sable", "mood": "proud", "text": "I yielded the field. I did not yield my oath. Not yet. But I will not ride against you again." },
+        { "speaker": "mirelle", "text": "Hold still, little light. There. It takes the flame a moment." },
+        { "speaker": "narrator", "text": "At the lantern-post, the thread of light climbed a finger's width. Not much. Enough to find the road home." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Harrowmere, then. If Morrow moves that fire, nothing we have won here will matter." },
+        { "speaker": "mirelle", "text": "Then we go tonight. The Great Lantern is the mother of every flame in the Reach. We are not losing it to a cart." }
+      ]
+    },
+    "s3-before": {
+      "bg": "s3-harrowmere",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "voice": "nar-s3", "text": "Castle Harrowmere. In its tower burns the Great Lantern, mother of every flame in the Reach. Tonight the Verdant Host holds its gate." },
+        { "speaker": "rowan", "text": "Gate in the south, held by pikes. A breach in the west wall. Ysolt in the court, Morrow in the keep. Questions?" },
+        { "speaker": "osk", "text": "Aye. Who put you in charge?" },
+        { "speaker": "rowan", "text": "Seven weeks ago I could not have found Harrowmere on a map." },
+        { "speaker": "osk", "text": "That is not an answer, lad. It is, however, the correct one." },
+        { "speaker": "mirelle", "mood": "grave", "text": "The Great Lantern sits above the keep. If the fighting reaches the tower, if so much as a halberd knocks the glass, there will be no second chance." },
+        { "speaker": "rowan", "text": "Then we win fast, and we win careful." },
+        { "speaker": "osk", "text": "Choose one." },
+        { "speaker": "mirelle", "text": "Morrow is not a monster, you know. Thirty years of border service. His people are going hungry in the dark. A frightened man with a good army is worse than a villain." },
+        { "speaker": "rowan", "text": "A villain I would never have to understand. I would rather it were simple." },
+        { "speaker": "mirelle", "text": "It never is. About Ysolt: she is calm, and courteous, and I have never seen her blink. If she offers you tea, do not." },
+        { "speaker": "osk", "mood": "gruff", "text": "I have buried better men than I will ever be, kid. I would rather not add you to the list." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Then stay near me. All of you. We fought our way through the Ford and the Thornwood, and we are not losing this." },
+        { "speaker": "mirelle", "text": "Tonight, the lantern comes home." }
+      ]
+    },
+    "s3-after": {
+      "bg": "s3-harrowmere",
+      "music": "story",
+      "lines": [
+        { "speaker": "narrator", "text": "The court of Harrowmere went quiet the way a bell does when it has been struck too hard." },
+        { "speaker": "morrow", "mood": "weary", "text": "Well, boy. You have the right of it. Finish it." },
+        { "speaker": "rowan", "mood": "earnest", "text": "I do not mean to finish anything. I came to stop a cart, not to kill a man." },
+        { "speaker": "morrow", "text": "Ysolt said it would not die on the road. She said I only had to be brave." },
+        { "speaker": "mirelle", "text": "She is gone, I think. Smoke, and a smell of wet bracken." },
+        { "speaker": "morrow", "mood": "weary", "text": "My lanterns went out, girl. Fifty winters those lamps lit my fields, and this autumn they went like candles in a draught. I asked Aldermere for help. I received a letter about procedure." },
+        { "speaker": "mirelle", "mood": "wry", "text": "I wrote half the replies in that file. I am extremely ashamed." },
+        { "speaker": "rowan", "text": "Then here is the letter we should have sent. Wick-bearers. Wardens, sent east to rekindle every dark lantern in the Thornwood, from the Great Lantern's own flame, a taper at a time." },
+        { "speaker": "morrow", "text": "A taper at a time. That is years." },
+        { "speaker": "rowan", "text": "Then it is years. I would rather give you years than a cart." },
+        { "speaker": "morrow", "text": "And my Host?" },
+        { "speaker": "rowan", "text": "Goes home, with bread. The Ford has a surplus of tolls." },
+        { "speaker": "osk", "text": "One copper a head. Two for the pikes." },
+        { "speaker": "morrow", "mood": "weary", "text": "I cannot tell if you are mocking me." },
+        { "speaker": "rowan", "text": "Never. It is a very good toll." },
+        { "speaker": "morrow", "text": "A truce, then. For the lamps' sake. I will hold the Host, and you will keep your word. Do not make me regret this." },
+        { "speaker": "rowan", "mood": "earnest", "text": "You will not. On this bridge, or any other." }
+      ]
+    },
+    "epilogue": {
+      "bg": "epilogue",
+      "music": "ending",
+      "lines": [
+        { "speaker": "narrator", "voice": "nar-epilogue", "text": "So the wick-bearers went east, and one by one the lanterns of the Thornwood were lit again. But a lantern does not simply go out. Someone had been snuffing them." },
+        { "speaker": "mirelle", "text": "I read the Wardens' lantern ledger on the road. Every dark lantern has an entry. Date, cause. Age. Age. Wick failure. Age." },
+        { "speaker": "rowan", "text": "So they all went out of old age. That is good news, surely." },
+        { "speaker": "mirelle", "mood": "wry", "text": "Forty-one lanterns. Forty-one entries. All in the same hand, Rowan, on the same afternoon." },
+        { "speaker": "osk", "text": "That is a fast afternoon." },
+        { "speaker": "mirelle", "text": "And the page where it ends has been cut out. Very neatly. With a very sharp knife." },
+        { "speaker": "tam", "text": "Captain, a letter from Captain Brack. It says, send more bread. It also says, send a lamp-scholar. And the toll was one copper a head, he checked." },
+        { "speaker": "rowan", "text": "Tell him he is a bandit, and that I like him." },
+        { "speaker": "mirelle", "mood": "grave", "text": "Lanterns do not simply go out. Someone has been snuffing them. Someone who knows exactly how the Wardens keep their records." },
+        { "speaker": "rowan", "text": "Ysolt." },
+        { "speaker": "mirelle", "text": "Ysolt had help. Someone with a pen, and a key to the archive." },
+        { "speaker": "osk", "text": "A traitor with a pen. Marvellous. I preferred it when they just had axes." },
+        { "speaker": "rowan", "mood": "earnest", "text": "Then we find them. Together, this time. We keep the lanterns lit." },
+        { "speaker": "narrator", "text": "And far to the east, in a forest that was beginning to remember light, a woman in a moss-green hood watched a single lantern burn." },
+        { "speaker": "ysolt", "mood": "calm", "voice": "ysolt-1", "text": "The dark is patient." }
+      ]
+    }
+  },
+  "battle": {
+    "s1-start": [
+      { "speaker": "brack", "text": "Last chance, Captain. Stand aside." },
+      { "speaker": "rowan", "voice": "rowan-3", "text": "Not one step back." },
+      { "speaker": "brack", "voice": "brack-1", "text": "Take the bridge!" },
+      { "speaker": "rowan", "voice": "rowan-1", "text": "Hold the line! For the Ford!" }
+    ],
+    "s1-mirelle-arrives": [
+      { "speaker": "mirelle", "text": "Sorry I'm late. The road from the Wardens' lodge is four miles of potholes." },
+      { "speaker": "rowan", "text": "Mirelle? You are the Wardens' answer?" },
+      { "speaker": "mirelle", "mood": "wry", "text": "I am the Wardens' entire answer. They are still drafting the rest. Where do you want me?" },
+      { "speaker": "rowan", "text": "Behind the line. And somewhere you can burn things." },
+      { "speaker": "mirelle", "voice": "mirelle-1", "text": "Mind your eyebrows." }
+    ],
+    "s1-ford-sighted": [
+      { "speaker": "lookout", "text": "Captain! A second column, wading the ford in the south. Sixty at least!" },
+      { "speaker": "rowan", "text": "Of course they have a second column." },
+      { "speaker": "mirelle", "text": "Of course they do. Nobody sends one pair of boots to a bridge." }
+    ],
+    "s1-crossing": [
+      { "speaker": "rowan", "voice": "rowan-2", "text": "With me!" },
+      { "speaker": "brack", "text": "He crossed. The boy actually crossed. Pikes forward!" }
+    ],
+    "s1-dusk": [
+      { "speaker": "mirelle", "mood": "grave", "text": "The light is failing, Rowan. The Gloam is at the edge of the field." },
+      { "speaker": "rowan", "text": "How long can you hold it off?" },
+      { "speaker": "mirelle", "voice": "mirelle-2", "text": "Let there be light." }
+    ],
+    "s1-ford-held": [
+      { "speaker": "sergeant", "text": "Pull back! Back across the water!" },
+      { "speaker": "rowan", "text": "The ford is ours! Now, the bridge." }
+    ],
+    "s1-brack-defeated": [
+      { "speaker": "brack", "mood": "tired", "text": "Enough. Enough, boy. You have your bridge." },
+      { "speaker": "brack", "text": "We did not come for the bridge. We came for your light. Ours is dying." },
+      { "speaker": "tam", "text": "Captain! The Ford lantern! Someone has taken the flame-core!" }
+    ],
+    "s2-start": [
+      { "speaker": "osk", "text": "Quiet. Listen to the wood. No birds. That means archers." },
+      { "speaker": "rowan", "text": "Marshal, I would hear all you know about Sable's riders." },
+      { "speaker": "osk", "text": "And you shall, lad, once we are out of this clearing. Move!" }
+    ],
+    "s2-osk-advises": [
+      { "speaker": "osk", "text": "Rider's rule: she charges down a road and never into trees. Keep your spears in the forest and make her come to you." },
+      { "speaker": "rowan", "text": "And if she does not?" },
+      { "speaker": "osk", "voice": "osk-2", "text": "Old bones, same lance." }
+    ],
+    "s2-sable-rides": [
+      { "speaker": "lookout", "text": "Horns! Horns in the east, Captain, and hooves on the road!" },
+      { "speaker": "osk", "voice": "osk-1", "text": "Ride them down!" },
+      { "speaker": "mirelle", "text": "He means ours, I hope." }
+    ],
+    "s2-ambush": [
+      { "speaker": "sergeant", "text": "Loose!" },
+      { "speaker": "mirelle", "voice": "mirelle-3", "text": "Stand still, this only stings a little." },
+      { "speaker": "rowan", "text": "Archers in the trees, both sides! Keep moving!" }
+    ],
+    "s2-stream": [
+      { "speaker": "mirelle", "mood": "grave", "text": "The Gloam is thick on the other side of the water. Can you feel the cold?" },
+      { "speaker": "rowan", "text": "I can feel my boots. That is all I will say." }
+    ],
+    "s2-lantern-post": [
+      { "speaker": "sable", "mood": "proud", "voice": "sable-1", "text": "You ride well. Not well enough." },
+      { "speaker": "osk", "text": "Sable. Still the same words." },
+      { "speaker": "rowan", "text": "The post is guttering. Quickly, before it goes out!" }
+    ],
+    "s2-archers-broken": [
+      { "speaker": "sergeant", "text": "Fall back! They are in the trees with us!" },
+      { "speaker": "osk", "text": "Scatter, scatter. Well done, lads." }
+    ],
+    "s2-sable-defeated": [
+      { "speaker": "sable", "mood": "proud", "text": "Enough. I yield the field, Marshal. Take it. It was guttering when I took it." },
+      { "speaker": "osk", "text": "Sable." },
+      { "speaker": "sable", "text": "Brandel. Of course it would be you." }
+    ],
+    "s3-start": [
+      { "speaker": "rowan", "text": "Gate in the south, a breach in the west. Ysolt in the court, Morrow in the keep." },
+      { "speaker": "mirelle", "mood": "grave", "text": "The Great Lantern is above the keep. Remember what it is." },
+      { "speaker": "osk", "text": "What it is, is the reason we keep our heads. Forward." }
+    ],
+    "s3-breach-found": [
+      { "speaker": "osk", "text": "There. The west wall is rubble from the roof to the footings. Someone's cannon was careless." },
+      { "speaker": "rowan", "text": "Then we do not need the gate. Everyone to the breach!" }
+    ],
+    "s3-gate-reached": [
+      { "speaker": "sergeant", "text": "Pikes to the gate! Archers on the wall!" },
+      { "speaker": "mirelle", "text": "They are holding it like a church door." },
+      { "speaker": "rowan", "text": "Then we will knock." }
+    ],
+    "s3-court-entered": [
+      { "speaker": "ysolt", "mood": "calm", "text": "Welcome to Harrowmere. Do come in. We are expecting you." },
+      { "speaker": "morrow", "voice": "morrow-1", "text": "My people are out of time!" },
+      { "speaker": "rowan", "text": "Then let us talk, General, before it is too late for anyone." }
+    ],
+    "s3-morrow-descends": [
+      { "speaker": "morrow", "voice": "morrow-2", "text": "Then come and take it back." },
+      { "speaker": "mirelle", "text": "The keep is opening. Here he comes." }
+    ],
+    "s3-ysolt-taunts": [
+      { "speaker": "ysolt", "mood": "calm", "voice": "ysolt-1", "text": "The dark is patient." },
+      { "speaker": "mirelle", "text": "So am I. And I have better manners." }
+    ],
+    "s3-ysolt-withdraws": [
+      { "speaker": "ysolt", "mood": "calm", "text": "Another time, little Wardens." },
+      { "speaker": "rowan", "text": "She is gone! Smoke, where she stood!" },
+      { "speaker": "mirelle", "mood": "grave", "text": "Wet bracken. I will remember that smell." }
+    ],
+    "s3-morrow-defeated": [
+      { "speaker": "morrow", "mood": "weary", "text": "Finish it, boy. My people are finished." },
+      { "speaker": "rowan", "mood": "earnest", "text": "No. I came to stop a cart, not to kill a man." }
+    ]
+  }
+}

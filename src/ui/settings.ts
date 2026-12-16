@@ -1,0 +1,37 @@
+// Player settings, persisted under 'pw-settings'.
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+
+export type AnimSpeed = 'normal' | 'fast' | 'instant'
+
+export interface Settings {
+  animSpeed: AnimSpeed
+  musicVol: number
+  sfxVol: number
+  voiceVol: number
+  setAnimSpeed(v: AnimSpeed): void
+  setMusicVol(v: number): void
+  setSfxVol(v: number): void
+  setVoiceVol(v: number): void
+}
+
+const clamp = (v: number): number => Math.max(0, Math.min(1, Number.isFinite(v) ? v : 0))
+
+export const useSettings = create<Settings>()(
+  persist(
+    (set) => ({
+      animSpeed: 'normal',
+      musicVol: 0.7,
+      sfxVol: 0.8,
+      voiceVol: 1,
+      setAnimSpeed: (animSpeed) => set({ animSpeed }),
+      setMusicVol: (v) => set({ musicVol: clamp(v) }),
+      setSfxVol: (v) => set({ sfxVol: clamp(v) }),
+      setVoiceVol: (v) => set({ voiceVol: clamp(v) }),
+    }),
+    {
+      name: 'pw-settings',
+      partialize: (s) => ({ animSpeed: s.animSpeed, musicVol: s.musicVol, sfxVol: s.sfxVol, voiceVol: s.voiceVol }),
+    },
+  ),
+)
