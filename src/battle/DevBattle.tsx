@@ -5,6 +5,9 @@ import { STAGE_ORDER, stageData } from '../engine'
 import { makeSetup, newCampaign, recommendedLoadout } from '../campaign'
 import type { CampaignState } from '../campaign'
 import { BattleScreen } from './index'
+import type { BattleSave } from './types'
+
+const DEV_SAVE = 'pw-dev-battle'
 
 export function DevBattle(): React.JSX.Element {
   const stageId = new URLSearchParams(location.search).get('battle') || STAGE_ORDER[0] as string
@@ -20,10 +23,16 @@ export function DevBattle(): React.JSX.Element {
     if (!made.ok) throw new Error(made.errors.join(', '))
     return made.setup
   }, [stageId])
+  // `?resume` reopens the last dev autosave without replaying animation (SAVE-1 path)
+  const resume = useMemo<BattleSave | undefined>(() => {
+    if (!new URLSearchParams(location.search).has('resume')) return undefined
+    try { return JSON.parse(localStorage.getItem(DEV_SAVE) ?? '') as BattleSave } catch { return undefined }
+  }, [])
   return (
     <BattleScreen
       setup={setup}
-      onAutosave={() => {}}
+      {...(resume ? { resume } : {})}
+      onAutosave={(b) => { try { localStorage.setItem(DEV_SAVE, JSON.stringify(b)) } catch { /* quota */ } }}
       onFinish={() => { console.info('battle finished') }}
       onQuitToTitle={() => { location.search = '' }}
     />

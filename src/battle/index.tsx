@@ -1,11 +1,14 @@
 import type React from 'react'
 import { useEffect, useMemo, useState } from 'react'
 import { legalActions, STAGES } from '../engine'
+import { sensibleBot } from '../ai'
 import type { Action, GameSetup, Side } from '../engine'
 import type { BattleSave, BattleResult } from './types'
 import { Scene, viewApi } from './Scene'
 import { Hud } from './Hud'
 import { preloadSlugs, stageSlugs } from './assets'
+import { setAnimOverride } from './deps'
+import { timeScale, addFx } from './vis'
 import { autoplay, setBot, startBattle, stopBattle, submit, tapTile, useBattle } from './game'
 import './battle.css'
 export type { BattleSave, BattleResult } from './types'
@@ -35,7 +38,7 @@ export function BattleScreen(props: BattleScreenProps): React.JSX.Element {
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
   const [loaded, setLoaded] = useState(false)
   const ready = useBattle((s) => s.ready)
-  const map = useBattle((s) => s.state.map)
+  const map = useBattle((s) => s.map)
   const stageId = resume?.setup.stageId ?? setup.stageId
 
   // rule 24 fallbacks
@@ -63,6 +66,10 @@ export function BattleScreen(props: BattleScreenProps): React.JSX.Element {
       dispatch: (a: Action) => submit(a),
       legal: () => legalActions(useBattle.getState().state),
       autoplay: (side?: Side) => { void side; return autoplay('sensible') },
+      fx: (f: Parameters<typeof addFx>[0], ms: number) => addFx(f, ms),
+      slow: (n: number) => { timeScale.v = n },
+      speed: (v: 'normal' | 'fast' | 'instant' | null) => setAnimOverride(v),
+      hint: () => sensibleBot(useBattle.getState().state),
       setBot,
       tapTile,
       view: viewApi,
@@ -81,7 +88,7 @@ export function BattleScreen(props: BattleScreenProps): React.JSX.Element {
 
   return (
     <div className="bt-root" data-testid="battle-root">
-      {ready && <Scene map={map} focus={focus} />}
+      {ready && map && <Scene map={map} focus={focus} />}
       <div className="bt-vignette" />
       {!loaded || !ready ? (
         <div className="bt-loading" data-testid="battle-loading">{progress && !loaded ? `Loading models ${progress.done}/${progress.total}` : 'Setting the board...'}</div>

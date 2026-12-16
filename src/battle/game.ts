@@ -23,6 +23,8 @@ export const COACH = [
 
 export interface BattleStore {
   ready: boolean
+  /** The board map, fixed for the whole battle (a stable reference for the scene). */
+  map: State['map'] | null
   state: State
   /** The state the HUD shows: moves to the new engine state only after the events of an action have been presented. */
   shown: State
@@ -43,7 +45,7 @@ export interface BattleStore {
 
 const empty = {} as State
 export const useBattle = create<BattleStore>(() => ({
-  ready: false, state: empty, shown: empty, presenting: false, banner: null, feed: [], scriptId: null, selected: null, castSpell: null,
+  ready: false, map: null, state: empty, shown: empty, presenting: false, banner: null, feed: [], scriptId: null, selected: null, castSpell: null,
   pending: null, hover: null, finished: null, confirmEnd: false, menuOpen: false, coach: -1, seq: 0,
 }))
 const set = useBattle.setState
@@ -195,7 +197,7 @@ export async function startBattle(p: { setup: GameSetup; resume?: BattleSave; on
   audio.music(musicFor(st.stageId))
   syncVis(st)
   const seen = typeof localStorage !== 'undefined' && localStorage.getItem(TUTORIAL_KEY) === 'done'
-  set({ ready: true, state: st, shown: st, presenting: false, banner: null, feed: [], scriptId: null, selected: null, castSpell: null, pending: null, hover: null, finished: null, confirmEnd: false, menuOpen: false, coach: !seen && st.stageId === 's1-fennick-ford' && !resumed && !p.bot ? 0 : -1, seq: 0 })
+  set({ ready: true, map: st.map, state: st, shown: st, presenting: false, banner: null, feed: [], scriptId: null, selected: null, castSpell: null, pending: null, hover: null, finished: null, confirmEnd: false, menuOpen: false, coach: !seen && st.stageId === 's1-fennick-ford' && !resumed && !p.bot ? 0 : -1, seq: 0 })
   ctl.onAutosave(saveOf(st))
   ctl.busy = true
   set({ presenting: true })
@@ -309,10 +311,8 @@ export function requestEndPhase(): void {
   if (!g.confirmEnd && unitsLeft(g.shown).length > 0) { set({ confirmEnd: true }); return }
   set({ confirmEnd: false, selected: null, pending: null, castSpell: null })
   advanceCoach(4)
-  if (get().coach === 4 || true) endCoachIf()
   void submit({ type: 'endPhase' })
 }
-function endCoachIf(): void { if (get().coach === COACH.length - 1) endCoach() }
 export function cancelEndPhase(): void { set({ confirmEnd: false }) }
 
 export function nextUnit(): void {

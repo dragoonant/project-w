@@ -1,6 +1,6 @@
 // Figure kits: GLB from the manifest when present (meshopt-decoded), a procedural stand-in only for a missing slug or a failed load (rule 26).
 // Every kit is normalised to height 1.0, feet at y = 0, centred on x/z, facing +Z, so a unit's drawn height is just a scale.
-import { BufferGeometry, Float32BufferAttribute, Matrix4, Material, Mesh, MeshStandardMaterial, MeshBasicMaterial, Texture, TextureLoader, SRGBColorSpace, RepeatWrapping, Box3, Euler, Quaternion, Vector3, CanvasTexture } from 'three'
+import { BufferGeometry, Float32BufferAttribute, Matrix4, Material, Mesh, MeshStandardMaterial, Texture, TextureLoader, SRGBColorSpace, RepeatWrapping, Box3, Vector3, CanvasTexture } from 'three'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js'
 import { STAGES, TROOPS } from '../engine'
@@ -92,7 +92,6 @@ export function getKit(slug: string): Kit {
   return k
 }
 
-let loadingAll: Promise<void> | null = null
 export async function preloadSlugs(slugs: string[], onProgress?: (done: number, total: number) => void): Promise<void> {
   manifest ??= await loadManifestSafe()
   const todo = [...new Set(slugs)]
@@ -107,7 +106,6 @@ export async function preloadSlugs(slugs: string[], onProgress?: (done: number, 
     done++
     onProgress?.(done, todo.length)
   }))
-  void loadingAll
 }
 
 /** Every skin a stage can put on the board. */
@@ -166,4 +164,3 @@ export function makeWoodTexture(): CanvasTexture {
   return t
 }
 
-void Euler; void Quaternion; void MeshBasicMaterial

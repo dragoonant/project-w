@@ -19,7 +19,8 @@ export const viewApi: {
   tileToScreen(x: number, y: number): { x: number; y: number } | null
   unitHeadToScreen(id: string): { x: number; y: number } | null
   pickTile(cx: number, cy: number): { x: number; y: number } | null
-} = { cam: null, tileToScreen: () => null, unitHeadToScreen: () => null, pickTile: () => null }
+  stats(): { calls: number; triangles: number; programs: number; geometries: number; textures: number }
+} = { cam: null, tileToScreen: () => null, unitHeadToScreen: () => null, pickTile: () => null, stats: () => ({ calls: 0, triangles: 0, programs: 0, geometries: 0, textures: 0 }) }
 
 const FOV = 38
 
@@ -48,6 +49,7 @@ function CameraRig({ map, focus }: { map: MapState; focus: { x: number; y: numbe
     cam.onLeave = () => setHover(null)
     viewApi.cam = cam
     viewApi.pickTile = toTile
+    viewApi.stats = () => ({ calls: gl.info.render.calls, triangles: gl.info.render.triangles, programs: gl.info.programs?.length ?? 0, geometries: gl.info.memory.geometries, textures: gl.info.memory.textures })
     const project = (x: number, y: number, z: number): { x: number; y: number } => {
       const cm = camera as PerspectiveCamera
       cm.updateMatrixWorld(true)
@@ -81,12 +83,12 @@ function CameraRig({ map, focus }: { map: MapState; focus: { x: number; y: numbe
     const wide = aspect > 1.05
     let dist = fitDist(map, aspect, theta)
     // phones: show about eleven tiles across and pan the rest
-    if (!wide) dist = Math.min(dist, fitDist({ ...map, w: 10, h: map.h }, aspect, theta))
+    if (!wide) dist = Math.min(dist, fitDist({ ...map, w: 6, h: map.h }, aspect, theta))
     cam.lim = { x: map.w / 2 + 0.5, z: map.h / 2 + 0.5 }
     cam.maxDist = Math.max(30, dist * 1.2)
     cam.minDist = 3.6
     const home = { tx: 0, tz: wide ? 0.5 : 0, az: 0.28, theta, dist }
-    if (!wide && focus) { home.tx = tileX(focus.x, map.w); home.tz = tileZ(focus.y, map.h) }
+    if (!wide && focus) { home.tx = tileX(focus.x, map.w); home.tz = tileZ(focus.y, map.h) + 1.2 }
     cam.setHome(home)
   }, [cam, map, size.width, size.height, focus])
 

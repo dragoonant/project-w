@@ -91,7 +91,9 @@ export function faceFoes(s: State): void {
 
 // ------------------------------------------------------------------ tweens
 export const isInstant = (): boolean => animSpeed() === 'instant'
-const speed = (): number => (animSpeed() === 'fast' ? 0.5 : 1)
+/** Dev hook: multiplies every animation time (window.__pw.slow) so a clash can be captured frame by frame. */
+export const timeScale = { v: 1 }
+const speed = (): number => (animSpeed() === 'fast' ? 0.5 : 1) * timeScale.v
 const smooth = (t: number): number => t * t * (3 - 2 * t)
 export const easeOut = (t: number): number => 1 - (1 - t) * (1 - t)
 interface Tw { start: number; ms: number; fn(t: number): void; done(): void; ease: (t: number) => number }

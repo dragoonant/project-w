@@ -14,4 +14,7 @@ const urlAnim = (): AnimSpeed | null => {
   return a === 'instant' || a === 'fast' || a === 'normal' ? a : null
 }
 /** The effective animation speed: the URL switch wins over the stored setting. */
-export function animSpeed(): AnimSpeed { return urlAnim() ?? useSettings.getState().animSpeed ?? 'normal' }
+let override: AnimSpeed | null = null
+/** Dev hook: change the effective speed at run time (window.__pw.speed). */
+export function setAnimOverride(v: AnimSpeed | null): void { override = v }
+export function animSpeed(): AnimSpeed { return override ?? urlAnim() ?? useSettings.getState().animSpeed ?? 'normal' }
