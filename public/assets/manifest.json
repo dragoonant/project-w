@@ -81,9 +81,27 @@
       "yaw": 0
     }
   },
-  "portraits": {},
-  "scenes": {},
-  "textures": {},
+  "portraits": {
+    "rowan": "assets/portraits/rowan.webp",
+    "mirelle": "assets/portraits/mirelle.webp",
+    "osk": "assets/portraits/osk.webp",
+    "brack": "assets/portraits/brack.webp",
+    "sable": "assets/portraits/sable.webp",
+    "ysolt": "assets/portraits/ysolt.webp",
+    "morrow": "assets/portraits/morrow.webp"
+  },
+  "scenes": {
+    "title": "assets/scenes/title.webp",
+    "prologue": "assets/scenes/prologue.webp",
+    "s1-fennick-ford": "assets/scenes/s1-fennick-ford.webp",
+    "s2-thornwood": "assets/scenes/s2-thornwood.webp",
+    "s3-harrowmere": "assets/scenes/s3-harrowmere.webp",
+    "epilogue": "assets/scenes/epilogue.webp"
+  },
+  "textures": {
+    "table-wood": "assets/textures/table-wood.webp",
+    "parchment": "assets/textures/parchment.webp"
+  },
   "music": {
     "title": {
       "file": "assets/audio/music/title.mp3",

@@ -2,26 +2,41 @@
   "_notes": "Portraits are image edits of the approved figure concept (art/concepts/<id>.png). Scenes and textures are text-to-image with the shared style line. Measurements and materials only.",
   "portrait_style": "Redraw this same character as a chest-up bust portrait: the same face, hair, armour and clothing colours and the same hand-painted smooth rounded 3D game art finish as the reference figure. Head and shoulders only, turned slightly to three-quarters, large simple dark eyes looking at the viewer, the head about 45 percent of the picture height, soft warm lantern light from the left, a plain deep indigo background with a soft amber glow behind the shoulder. Matte paint finish. Wordless, no lettering, no logos, no border.",
   "portraits": {
-    "rowan":   { "extra": "Short brown hair, blue plate armour with steel trim, red cape collar, a hint of the sword hilt over the shoulder." },
-    "mirelle": { "extra": "Long wavy red hair, white robe collar with amber trim, brown satchel strap, the lantern head of her staff glowing amber beside her face." },
-    "osk":     { "extra": "Show only the rider, not the horse: grey beard, weathered blue armour with brass trim, short blue cloak." },
-    "brack":   { "extra": "Round bronze kettle helmet, short brown beard, tired eyes, green cloak over grey mail." },
-    "sable":   { "extra": "Show only the rider, not the horse: closed black helm with a short green plume, black armour with green and bronze trim, calm proud expression." },
-    "ysolt":   { "extra": "Moss-green hood up, pale narrow face in the shadow of the hood, the antler tips of her staff beside her." },
-    "morrow":  { "extra": "Bare head, long grey beard, thick grey fur mantle, heavy bronze pauldrons with dark green panels, the blade of a halberd beside him." }
+    "rowan": {
+      "extra": "Short brown hair, blue plate armour with steel trim, red cape collar, a hint of the sword hilt over the shoulder."
+    },
+    "mirelle": {
+      "extra": "Long wavy red hair, white robe collar with amber trim, brown satchel strap, the lantern head of her staff glowing amber beside her face."
+    },
+    "osk": {
+      "extra": "Show only the rider, not the horse: grey beard, weathered blue armour with brass trim, short blue cloak."
+    },
+    "brack": {
+      "extra": "Round bronze kettle helmet, short brown beard, tired eyes, green cloak over grey mail."
+    },
+    "sable": {
+      "extra": "Show only the rider, not the horse: closed black helm with a short green plume, black armour with green and bronze trim, calm proud expression."
+    },
+    "ysolt": {
+      "extra": "Moss-green hood up, pale narrow face in the shadow of the hood, the antler tips of her staff beside her."
+    },
+    "morrow": {
+      "extra": "Bare head, long grey beard, thick grey fur mantle, heavy bronze pauldrons with dark green panels, the blade of a halberd beside him."
+    }
   },
   "scene_style": "A hand-painted storybook illustration in a bright, saturated, warm style with smooth rounded forms and soft painterly lighting, a lantern glow in amber against deep indigo dusk, wide 16:9 composition, wordless, no lettering, no logos, no border.",
   "scenes": {
-    "title":           "A wide view of a river valley at dusk: a stone bridge crossing a winding blue river, rolling green fields, a small stone castle on a distant hill, and in the foreground a tall iron lantern on a post glowing warm amber, its light falling across the road. A pale low fog creeps along the far bank. Deep indigo and gold sky with first stars.",
-    "prologue":        "A long river road at evening lined with iron lanterns on posts. The near lanterns burn amber, the far ones on the other bank have gone dark and a low pale fog rolls in around them. A young knight in blue armour with a red cape stands small on a stone toll bridge in the middle distance, looking across the water. Warm dusk sky.",
+    "title": "A wide view of a river valley at dusk: a stone bridge crossing a winding blue river, rolling green fields, a small stone castle on a distant hill, and in the foreground a tall iron lantern on a post glowing warm amber, its light falling across the road. A pale low fog creeps along the far bank. Deep indigo and gold sky with first stars.",
+    "prologue": "A long river road at evening lined with iron lanterns on posts. The near lanterns burn amber, the far ones on the other bank have gone dark and a low pale fog rolls in around them. A young knight in blue armour with a red cape stands small on a stone toll bridge in the middle distance, looking across the water. Warm dusk sky.",
     "s1-fennick-ford": "Dawn at a river crossing: a stone toll bridge with a small toll house and one lit lantern at the near end, a young knight in blue armour with a red cape and a company of blue-tabarded soldiers holding the bridge, and on the far bank a line of soldiers in green tabards under tall green banners coming down to the water. Pink and gold morning mist on the river.",
-    "s2-thornwood":    "A dense ancient forest with huge twisted trees swallowing a narrow road, shafts of dim green light, drifting pale fog between the trunks, a ruined iron lantern post leaning at the roadside, and far down the road a small group of riders in black and green armour disappearing into the shadows. Cool greens and teal with a single amber glow in the distance.",
-    "s3-harrowmere":   "Night at a grey stone border castle on a hill: tall walls, a gate facing the viewer, a tower at the top holding a huge glowing amber lantern that lights the clouds, and below the gate an army in green and bronze under green banners with small figures of knights in blue approaching along the road. Deep indigo night sky, warm firelight on the stones.",
-    "epilogue":        "Early morning on a forest road heading east: a small procession of travellers in plain cloaks carrying lit lanterns on poles, one iron lantern after another being lit along the roadside, a red-haired woman in white robes with a lantern staff leading, and far away at the edge of the trees a single hooded green figure watching, half hidden. Soft gold sunrise light through the trees."
+    "s2-thornwood": "A dense ancient forest with huge twisted trees swallowing a narrow road, shafts of dim green light, drifting pale fog between the trunks, a ruined iron lantern post leaning at the roadside, and far down the road a small group of riders in black and green armour disappearing into the shadows. Cool greens and teal with a single amber glow in the distance.",
+    "s3-harrowmere": "Night at a grey stone border castle on a hill: tall walls, a gate facing the viewer, a tower at the top holding a huge glowing amber lantern that lights the clouds, and below the gate an army in green and bronze under green banners with small figures of knights in blue approaching along the road. Deep indigo night sky, warm firelight on the stones.",
+    "epilogue": "Early morning on a forest road heading east: a small procession of travellers in plain cloaks carrying lit lanterns on poles, one iron lantern after another being lit along the roadside, a red-haired woman in white robes with a lantern staff leading, and far away at the edge of the trees a single hooded green figure watching, half hidden. Soft gold sunrise light through the trees."
   },
   "tile_style": "A top-down flat photograph-like view filling the whole frame edge to edge, even soft lighting with no cast shadows and no perspective, a hand-painted game texture, no objects, no border, wordless.",
   "textures": {
     "table-wood": "Warm medium-brown oak table planks running horizontally, visible fine wood grain, a few knots and subtle plank seams, slightly worn and lightly polished, rich amber-brown colour.",
     "parchment": "Aged cream parchment paper, soft warm ivory with faint fibres and very subtle tan staining toward the corners, smooth and empty."
-  }
+  },
+  "scene_style_ref": "Use the reference image only for its painting style and finish: hand-painted textures, smooth rounded forms, soft warm lighting, bright saturated colours; do not copy its board, table, bridge, river or figures. Draw a new wide 16:9 scene as a stylized 3D game environment render with a lantern glow in amber against deep indigo dusk. Wordless, no lettering, no logos, no border."
 }

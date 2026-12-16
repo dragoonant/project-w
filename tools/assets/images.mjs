@@ -15,8 +15,8 @@ for (const id of ids) {
   const seed = +(a.seed || 500) + hash(id);
   let prompt, refs = [], aspect = '3:4', mp = 1;
   if (kind === 'portraits') { prompt = `${J.portraits[id].extra} ${J.portrait_style}`; refs = [path.join(ROOT, 'art/concepts', `${id}.png`)]; }
-  else if (kind === 'scenes') { prompt = `${J.scenes[id]} ${J.scene_style}`; aspect = '16:9'; mp = 2; if (a.styleref) refs = [styleRef]; }
+  else if (kind === 'scenes') { if (a.styleref) { prompt = `${J.scenes[id]} ${J.scene_style_ref}`; refs = [styleRef]; } else prompt = `${J.scenes[id]} ${J.scene_style}`; aspect = '16:9'; mp = 2; }
   else { prompt = `${J.textures[id]} ${J.tile_style}`; aspect = '1:1'; }
-  const res = await fluxJob({ prompt, refs, aspect, n: +(a.n || 4), seed, mp, outDir, prefix: a.prefix || 'a', keep: true });
+  const res = await fluxJob({ prompt, refs, aspect, n: +(a.n || 4), seed, mp, outDir, prefix: a.prefix || (a.styleref ? 'r' : 'a'), keep: true });
   console.log(kind, id, 'seed', seed, res.files.map((f) => path.basename(f)).join(' '));
 }

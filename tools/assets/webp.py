@@ -1,5 +1,5 @@
 """Crop (cover), resize and save an image as webp; optional seamless tiling.
-usage: python tools/assets/webp.py <in> <out.webp> --size 512x683 [--q 82] [--seamless] [--focus 0.5,0.5] [--tone 1.0]
+usage: python tools/assets/webp.py <in> <out.webp> --size 512x683 [--q 82] [--seamless] [--focus 0.5,0.5] [--inset 0.04]
 Crop keeps the target aspect around --focus (fractions of width,height; default centre)."""
 import sys
 from PIL import Image
@@ -10,6 +10,9 @@ W, H = [int(v) for v in opt('size').split('x')]
 q = int(opt('q', 82))
 fx, fy = [float(v) for v in opt('focus', '0.5,0.5').split(',')]
 im = Image.open(src).convert('RGB')
+ins = float(opt('inset', 0))
+if ins:
+    dx, dy = int(im.width * ins), int(im.height * ins); im = im.crop((dx, dy, im.width - dx, im.height - dy))
 r = W / H
 if im.width / im.height > r:
     nw = int(im.height * r); x0 = int(min(max(fx * im.width - nw / 2, 0), im.width - nw)); im = im.crop((x0, 0, x0 + nw, im.height))

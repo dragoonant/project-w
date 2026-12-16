@@ -2,7 +2,7 @@
 import sys, os
 from PIL import Image, ImageDraw
 out, cols, files = sys.argv[1], int(sys.argv[2]), sys.argv[3:]
-W, H = 380, 470
+W, H = int(os.environ.get('CW', 380)), int(os.environ.get('CH', 470))
 rows = (len(files) + cols - 1) // cols
 sheet = Image.new('RGB', (W * cols, (H + 24) * rows), 'white')
 d = ImageDraw.Draw(sheet)
