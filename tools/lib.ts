@@ -36,6 +36,14 @@ export function randomLoadout(stageId: string, rnd: () => number): Record<string
   return out
 }
 
+/** `--tune ai.risk=0.05,ai.approach=0.5`: tuning overrides for sweeps (applied to the new game's state only). */
+export function tuneOverrides(): Record<string, number> {
+  const raw = sflag('tune')
+  const out: Record<string, number> = {}
+  if (raw) for (const kv of raw.split(',')) { const [k, v] = kv.split('='); if (k && v !== undefined) out[k] = Number(v) }
+  return out
+}
+
 export type Policy = (s: State) => Action
 
 export interface GameOutcome { state: State; steps: number; failure: string | null }
@@ -46,6 +54,8 @@ export function play(
   check?: (before: State, action: Action, after: State, n: number) => string | null,
 ): GameOutcome {
   let s = createGame(setup)
+  const ov = tuneOverrides()
+  if (Object.keys(ov).length) s = { ...s, tuning: { ...s.tuning, ...ov } }
   let n = 0
   while (!s.result) {
     if (n >= maxSteps) return { state: s, steps: n, failure: `stall: no result after ${maxSteps} steps` }

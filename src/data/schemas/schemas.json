@@ -85,7 +85,7 @@
   },
   "stage": {
     "type": "object",
-    "required": ["id", "name", "size", "legend", "rows", "turnLimit", "reward", "boss", "objectiveText", "player", "enemies", "recommendedLoadout", "triggers", "joins", "expectedLevel"],
+    "required": ["id", "name", "size", "legend", "rows", "turnLimit", "reward", "boss", "objectiveText", "player", "enemies", "recommendedLoadout", "triggers", "joins", "expectedLevel", "budget"],
     "additionalProperties": false,
     "$defs": {
       "pos": { "type": "object", "required": ["x", "y"], "additionalProperties": false, "properties": { "x": { "type": "integer" }, "y": { "type": "integer" } } },
@@ -117,6 +117,7 @@
       "boss": { "type": "string" },
       "objectiveText": { "type": "string" },
       "expectedLevel": { "type": "integer", "minimum": 1, "maximum": 10 },
+      "budget": { "type": "integer", "minimum": 0 },
       "player": {
         "type": "object", "required": ["heroes"], "additionalProperties": false,
         "properties": { "heroes": { "type": "array", "minItems": 1, "items": {

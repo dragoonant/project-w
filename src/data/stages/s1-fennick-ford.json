@@ -26,7 +26,7 @@
   ".....h.~~..h....",
   ".....c.~~.......",
   "rrrrrrrBBrrrrrrr",
-  ".ff..c.~~...fff.",
+  ".ff....~~...fff.",
   ".fff...~~..fff..",
   "..f....~~..ff...",
   ".......::.......",
@@ -34,6 +34,7 @@
   "f......~~......f"
  ],
  "expectedLevel": 1,
+ "budget": 420,
  "turnLimit": 16,
  "reward": 450,
  "boss": "brack",
@@ -66,20 +67,20 @@
   {
    "id": "brack",
    "commander": "brack",
-   "level": 2,
+   "level": 4,
    "tile": { "x": 12, "y": 5 },
    "stance": "advance",
    "troops": [
-    { "type": "pike", "tile": { "x": 10, "y": 5 } },
-    { "type": "blade", "tile": { "x": 10, "y": 4 } },
-    { "type": "blade", "tile": { "x": 10, "y": 6 } },
-    { "type": "pike", "tile": { "x": 11, "y": 5 } }
+    { "type": "pike", "tile": { "x": 10, "y": 5 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "blade", "tile": { "x": 10, "y": 4 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "blade", "tile": { "x": 10, "y": 6 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "pike", "tile": { "x": 11, "y": 5 }, "elite": { "at": 2, "df": 2 } }
    ]
   },
   {
    "id": "sergeant-1",
    "commander": "sergeant",
-   "level": 1,
+   "level": 2,
    "tile": { "x": 13, "y": 9 },
    "stance": "advance",
    "waypoint": { "x": 6, "y": 9 },
@@ -92,7 +93,7 @@
  ],
  "recommendedLoadout": {
   "rowan": [ "pike", "bow", "bow", "blade" ],
-  "mirelle": [ "blade", null, null ]
+  "mirelle": [ "blade", "bow", null ]
  },
  "triggers": [
   {

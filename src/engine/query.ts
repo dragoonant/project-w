@@ -4,12 +4,6 @@ import { dist, getUnit, inBounds, pathTo, reach, terrainDef, terrainId } from '.
 import { auraFor, effStats, inAttackRange, levelBonus, lossBreakdown, tn } from './rules'
 import type { CastPreview, ClashPreview, MoveTile, Objective, Pos, State, StatModifier, Unit, UnitCard } from './types'
 
-const must = (s: State, id: string): Unit => {
-  const u = getUnit(s, id)
-  if (!u) throw new Error(`no unit ${id}`)
-  return u
-}
-
 /** Tiles the unit may move to now (MOVE-1), with their cost. Empty if it already moved or is done. */
 export function moveRange(s: State, unitId: string): MoveTile[] {
   const u = getUnit(s, unitId)
@@ -201,4 +195,3 @@ export function battleResult(s: State): { winner: 'player' | 'enemy'; reason: st
   }
 }
 
-export { must as requireUnit }

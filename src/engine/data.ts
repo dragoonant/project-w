@@ -56,6 +56,8 @@ export interface StageData {
   joins: { hero: string; levelOffset: number }[]
   objectiveText: string
   expectedLevel: number
+  /** Gold a player is expected to have at this stage; the recommended loadout must fit inside it. */
+  budget: number
 }
 
 export const TERRAIN = terrainJson as unknown as Record<string, TerrainDef>

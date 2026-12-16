@@ -35,7 +35,8 @@
   "....ffff..ff~fff..ff",
   "....ffff.fff~fff.fff"
  ],
- "expectedLevel": 3,
+ "expectedLevel": 2,
+ "budget": 540,
  "turnLimit": 20,
  "reward": 600,
  "boss": "sable",
@@ -77,19 +78,19 @@
   {
    "id": "sergeant-1",
    "commander": "sergeant",
-   "level": 2,
+   "level": 3,
    "tile": { "x": 9, "y": 4 },
    "stance": "hold",
    "troops": [
-    { "type": "bow", "tile": { "x": 8, "y": 4 } },
-    { "type": "bow", "tile": { "x": 10, "y": 4 } },
+    { "type": "bow", "tile": { "x": 8, "y": 4 }, "elite": { "at": 1, "df": 1 } },
+    { "type": "bow", "tile": { "x": 10, "y": 4 }, "elite": { "at": 1, "df": 1 } },
     { "type": "pike", "tile": { "x": 9, "y": 3 } }
    ]
   },
   {
    "id": "sergeant-2",
    "commander": "sergeant",
-   "level": 2,
+   "level": 3,
    "tile": { "x": 8, "y": 11 },
    "stance": "hold",
    "troops": [
@@ -101,20 +102,20 @@
   {
    "id": "sable",
    "commander": "sable",
-   "level": 3,
+   "level": 4,
    "tile": { "x": 18, "y": 8 },
    "stance": "hold",
    "troops": [
-    { "type": "rider", "tile": { "x": 17, "y": 8 } },
-    { "type": "rider", "tile": { "x": 18, "y": 7 } },
-    { "type": "rider", "tile": { "x": 18, "y": 9 } },
-    { "type": "rider", "tile": { "x": 17, "y": 7 } }
+    { "type": "rider", "tile": { "x": 17, "y": 8 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "rider", "tile": { "x": 18, "y": 7 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "rider", "tile": { "x": 18, "y": 9 }, "elite": { "at": 2, "df": 2 } },
+    { "type": "rider", "tile": { "x": 17, "y": 7 }, "elite": { "at": 2, "df": 2 } }
    ]
   }
  ],
  "recommendedLoadout": {
   "rowan": [ "pike", "pike", "bow", "blade" ],
-  "mirelle": [ "bow", null, null ],
+  "mirelle": [ "bow", "bow", null ],
   "osk": [ "pike", "blade", null, null ]
  },
  "triggers": [

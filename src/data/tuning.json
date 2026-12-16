@@ -14,7 +14,7 @@
   "ai": {
     "wakeRange": 5, "stallCap": 400,
     "wInflict": 1.0, "wTaken": 0.8, "killBonus": 2.5, "commanderValue": 2.0, "bossValue": 3.0, "rowanValue": 2.5,
-    "approach": 0.35, "inRange": 1.2, "risk": 0.12, "terrain": 0.12, "retreatBelow": 4, "healSeek": 0.6,
+    "approach": 0.8, "inRange": 1.2, "risk": 0.45, "enemyBold": 0.5, "urgencyFrac": 0.6, "minCaution": 0.2, "terrain": 0.12, "retreatBelow": 4, "healSeek": 0.6,
     "cohesion": 0.25, "rowanPull": 0.12, "rallyValue": 0.9, "mendValue": 1.0, "castCost": 0.15, "candidates": 5, "botCaution": 1.5
   },
   "sim": { "maxTurnsSlack": 2, "saveCheckEvery": 5 }

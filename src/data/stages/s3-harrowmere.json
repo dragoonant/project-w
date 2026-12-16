@@ -37,7 +37,8 @@
   "rrrrrrr.............",
   "...................."
  ],
- "expectedLevel": 5,
+ "expectedLevel": 3,
+ "budget": 670,
  "turnLimit": 24,
  "reward": 0,
  "boss": "morrow",
@@ -81,10 +82,9 @@
    "commander": "sergeant",
    "level": 3,
    "tile": { "x": 14, "y": 8 },
-   "stance": "guard",
+   "stance": "hold",
    "troops": [
     { "type": "pike", "tile": { "x": 13, "y": 9 } },
-    { "type": "pike", "tile": { "x": 14, "y": 9 } },
     { "type": "pike", "tile": { "x": 15, "y": 9 } }
    ]
   },
@@ -96,8 +96,7 @@
    "stance": "guard",
    "troops": [
     { "type": "bow", "tile": { "x": 14, "y": 7 } },
-    { "type": "bow", "tile": { "x": 12, "y": 7 } },
-    { "type": "bow", "tile": { "x": 11, "y": 6 } }
+    { "type": "bow", "tile": { "x": 12, "y": 7 } }
    ]
   },
   {
@@ -115,21 +114,21 @@
   {
    "id": "morrow",
    "commander": "morrow",
-   "level": 5,
+   "level": 4,
    "tile": { "x": 18, "y": 1 },
    "stance": "hold",
    "troops": [
-    { "type": "pike", "tile": { "x": 17, "y": 1 }, "elite": { "at": 2, "df": 2 } },
-    { "type": "pike", "tile": { "x": 17, "y": 2 }, "elite": { "at": 2, "df": 2 } },
-    { "type": "blade", "tile": { "x": 16, "y": 2 }, "elite": { "at": 2, "df": 2 } },
-    { "type": "bow", "tile": { "x": 16, "y": 1 }, "elite": { "at": 2, "df": 2 } }
+    { "type": "pike", "tile": { "x": 17, "y": 1 }, "elite": { "at": 1, "df": 1 } },
+    { "type": "pike", "tile": { "x": 17, "y": 2 }, "elite": { "at": 1, "df": 1 } },
+    { "type": "blade", "tile": { "x": 16, "y": 2 }, "elite": { "at": 1, "df": 1 } },
+    { "type": "bow", "tile": { "x": 16, "y": 1 }, "elite": { "at": 1, "df": 1 } }
    ]
   }
  ],
  "recommendedLoadout": {
   "rowan": [ "pike", "bow", "blade", "blade" ],
-  "mirelle": [ "bow", "bow", null ],
-  "osk": [ "rider", "pike", null, null ]
+  "mirelle": [ "bow", "bow", "bow" ],
+  "osk": [ "rider", "pike", "blade", null ]
  },
  "triggers": [
   {

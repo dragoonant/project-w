@@ -95,7 +95,8 @@ for (const id of STAGE_ORDER) {
   const mid = s.triggers.filter((t) => !('turn' in t.when && t.when.turn === 1) && t.do.some((d) => 'script' in d)).length
   if (mid < 3) at(`only ${mid} later script moments (need at least 2 mid-battle plus the ending)`)
   const cost = Object.values(s.recommendedLoadout).flat().reduce((a: number, t) => a + (t ? TROOPS[t].cost : 0), 0)
-  if (id === STAGE_ORDER[0] && cost > flattenTuning()['gold.start']!) at(`recommended loadout costs ${cost}, starting gold is ${flattenTuning()['gold.start']}`)
+  if (cost > s.budget) at(`recommended loadout costs ${cost}, the stage budget is ${s.budget}`)
+  if (id === STAGE_ORDER[0] && s.budget > flattenTuning()['gold.start']!) at(`stage 1 budget ${s.budget} exceeds starting gold`)
 }
 
 // Every tuning key the code reads must exist (ARCH-9).

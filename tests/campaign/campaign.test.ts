@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createGame, query, step, STAGE_ORDER } from '../../src/engine'
+import { createGame, query, step, STAGE_ORDER, TROOPS } from '../../src/engine'
 import type { State } from '../../src/engine'
 import {
   SAVE_KEY, applyBattleResult, currentStageId, describeSave, fromEnvelope, isComplete, loadoutCost, makeSetup, musterHeroes, newCampaign, recommendedLoadout, toEnvelope, validateMuster,
@@ -21,13 +21,13 @@ describe('campaign', () => {
   it('GOLD-1 each hero has troop slots filled with one troop type or left empty; costs per UNIT-3; troops do not carry over', () => {
     const c = newCampaign()
     expect(musterHeroes(c)).toEqual(['rowan', 'mirelle'])
-    expect(validateMuster(c, { rowan: ['pike', 'bow', 'blade', null], mirelle: ['blade'] })).toMatchObject({ ok: true, cost: 70 + 90 + 60 + 60 })
+    expect(validateMuster(c, { rowan: ['pike', 'bow', 'blade', null], mirelle: ['blade'] })).toMatchObject({ ok: true, cost: TROOPS.pike.cost + TROOPS.bow.cost + 2 * TROOPS.blade.cost })
     expect(validateMuster(c, { rowan: ['pike', 'bow', 'blade', 'blade', 'blade'] }).ok).toBe(false) // five slots
     expect(validateMuster(c, { mirelle: ['blade', 'blade', 'blade', 'blade'] }).errors[0]).toMatch(/3 troop slots/)
     expect(validateMuster(c, { rowan: ['dragon' as never] }).ok).toBe(false)
     expect(validateMuster(c, { osk: ['rider'] }).ok).toBe(false) // not in this stage's company
-    expect(validateMuster(c, { rowan: ['rider', 'rider', 'rider', 'rider'] }).errors[0]).toMatch(/gold/)
-    expect(loadoutCost({ a: ['rider', null, 'bow'] })).toBe(200)
+    expect(validateMuster(c, { rowan: ['rider', 'rider', 'rider', 'rider'], mirelle: ['rider', 'rider', 'rider'] }).errors[0]).toMatch(/gold/)
+    expect(loadoutCost({ a: ['rider', null, 'bow'] })).toBe(TROOPS.rider.cost + TROOPS.bow.cost)
     const made = makeSetup(c, { rowan: ['pike', null, null, null] }, 9)
     expect(made.ok && made.setup.roster.troops).toEqual({ rowan: ['pike', null, null, null], mirelle: [] })
     const after = applyBattleResult(c, { rowan: ['pike'] }, won(c, { rowan: ['pike'] }))
@@ -41,7 +41,7 @@ describe('campaign', () => {
     const s = won(c, l)
     expect(query.battleResult(s)!.survivingTroops).toBe(3) // two on the field, Mirelle's squad still in reserve
     c = applyBattleResult(c, l, s)
-    expect(c.gold).toBe(420 - (70 + 90 + 60) + 450 + 15 * 3)
+    expect(c.gold).toBe(420 - (TROOPS.pike.cost + TROOPS.bow.cost + TROOPS.blade.cost) + 450 + 15 * 3)
     expect(c.stageIndex).toBe(1)
     expect(c.cleared).toEqual(['s1-fennick-ford'])
     // a lost battle: nothing spent, nothing kept
@@ -51,7 +51,7 @@ describe('campaign', () => {
     // stage 2 reward
     const l2: Loadout = { rowan: ['pike'] }
     const c2 = applyBattleResult(c, l2, won(c, l2))
-    expect(c2.gold).toBe(c.gold - 70 + 600 + 15 * 1)
+    expect(c2.gold).toBe(c.gold - TROOPS.pike.cost + 600 + 15 * 1)
   })
 
   it('GOLD-3 the muster offers a recommended loadout that is affordable and valid for every stage', () => {

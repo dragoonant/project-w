@@ -98,6 +98,13 @@ class Brain {
     return this.field('foes', this.foes, rider)
   }
 
+  /** Caution shrinks as the turn limit nears (the sensible bot) and is a constant boldness for the enemy. */
+  riskScale(): number {
+    if (this.side === 'enemy') return this.w('enemyBold')
+    const late = (this.s.turn - 1) / (this.w('urgencyFrac') * this.s.turnLimit)
+    return Math.max(this.w('minCaution'), 1 - late)
+  }
+
   positionScore(u: Unit, p: Pos): number {
     const s = this.s
     let sc = 0
@@ -120,12 +127,13 @@ class Brain {
       sc += this.w('terrain') * terr * (this.foes.some((x) => dist(x, p) <= 6) ? 1 : 0.3)
     }
     const ex = query.exposure(s, u.id, p).expected
+    const scale = this.riskScale()
     const sv = this.value(u)
     const caution = this.sensible && u.id === 'rowan' ? this.w('botCaution') : 1
-    sc -= this.w('risk') * Math.min(u.strength, ex) * sv * caution
+    sc -= this.w('risk') * scale * Math.min(u.strength, ex) * sv * caution
     const pDeath = Math.max(0, Math.min(1, (ex - u.strength + 2) / 4))
     if (pDeath > 0) {
-      sc -= pDeath * this.w('killBonus') * sv * caution
+      sc -= pDeath * this.w('killBonus') * sv * caution * scale
       if (u.kind === 'commander') sc -= pDeath * this.w('wInflict') * 0.4 * this.mine.filter((x) => x.leaderId === u.id).reduce((a2, x) => a2 + x.strength, 0)
     }
     if (u.strength <= this.w('retreatBelow')) {

@@ -1,6 +1,7 @@
 // npm run bench -- [--games 100] [--seed 1]: AI-4. (A) enemy AI vs a random-legal player: the AI must win at least 95%.
 // (B) the sensible bot with the stage's recommended loadout at the stage's expected hero level vs the enemy AI: 55-90%.
 import { STAGES } from '../src/engine'
+import { applyBattleResult, currentStageId, makeSetup, newCampaign, recommendedLoadout } from '../src/campaign'
 import { chooseAction, randomAction } from '../src/ai'
 import { STAGE_IDS, flag, makeRnd, play, rosterFor } from './lib'
 
@@ -35,6 +36,33 @@ for (const stageId of STAGE_IDS) {
   const pass = aiPct >= 95 && botPct >= 55 && botPct <= 90 && errors === 0
   if (!pass) ok = false
   lines.push(`| ${stageId} | ${aiPct.toFixed(0)}% | ${(aiTurns / games).toFixed(1)} | ${botPct.toFixed(0)}% | ${(botTurns / games).toFixed(1)} | ${Object.entries(lossBy).map(([k, v]) => `${k} ${v}`).join(', ') || '-'} | ${pass ? 'pass' : 'FAIL'}`)
+}
+
+// The real flow: the sensible bot plays the whole campaign with the muster's recommended loadout and carries gold, levels and xp forward.
+if (!only && !process.argv.includes('--no-campaign')) {
+  const per = STAGE_IDS.map(() => ({ reached: 0, won: 0, gold: 0, level: 0 }))
+  let finished = 0
+  const campGames = Math.max(20, Math.floor(games / 2))
+  for (let g = 0; g < campGames; g++) {
+    let c = newCampaign()
+    for (let i = 0; i < STAGE_IDS.length; i++) {
+      const l = recommendedLoadout(c)
+      const made = makeSetup(c, l, seed0 + g * 31 + i)
+      if (!made.ok) throw new Error(made.errors.join('; '))
+      per[i]!.reached++
+      per[i]!.gold += c.gold
+      per[i]!.level += c.heroes.rowan!.level
+      const out = play(made.setup, { player: (s) => chooseAction(s, 'player'), enemy: (s) => chooseAction(s, 'enemy') }, 8000)
+      if (out.failure) console.error(`campaign ${g} ${currentStageId(c)}: ${out.failure}`)
+      const next = applyBattleResult(c, l, out.state)
+      if (next === c) break
+      per[i]!.won++
+      c = next
+      if (i === STAGE_IDS.length - 1) finished++
+    }
+  }
+  lines.push('', `Campaign run (${campGames} campaigns, recommended loadouts, gold and levels carried): ${finished} finished`, '| Stage | reached | won | avg gold at start | avg Rowan level at start |', '|---|---|---|---|---|')
+  STAGE_IDS.forEach((id, i) => { const p = per[i]!; lines.push(`| ${id} | ${p.reached} | ${p.won} (${p.reached ? ((100 * p.won) / p.reached).toFixed(0) : 0}%) | ${p.reached ? (p.gold / p.reached).toFixed(0) : '-'} | ${p.reached ? (p.level / p.reached).toFixed(1) : '-'} |`) })
 }
 console.log(lines.join('\n'))
 console.log(`bench: ${games} games per cell, ${((Date.now() - t0) / 1000).toFixed(0)}s, ${ok ? 'AI-4 PASS' : 'AI-4 not met'}`)

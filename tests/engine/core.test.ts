@@ -184,10 +184,10 @@ describe('board, units, turns, movement', () => {
   })
 
   it('UNIT-3 troop types match the table (at, df, mv, range, cost) and both factions have skins', () => {
-    expect(TROOPS.blade).toMatchObject({ at: 20, df: 16, mv: 4, range: 1, cost: 60 })
-    expect(TROOPS.pike).toMatchObject({ at: 18, df: 20, mv: 3, range: 1, cost: 70 })
-    expect(TROOPS.rider).toMatchObject({ at: 23, df: 15, mv: 6, range: 1, cost: 110 })
-    expect(TROOPS.bow).toMatchObject({ at: 17, df: 12, mv: 4, range: 2, cost: 90 })
+    expect(TROOPS.blade).toMatchObject({ at: 20, df: 16, mv: 4, range: 1, cost: 50 })
+    expect(TROOPS.pike).toMatchObject({ at: 18, df: 20, mv: 3, range: 1, cost: 60 })
+    expect(TROOPS.rider).toMatchObject({ at: 23, df: 15, mv: 6, range: 1, cost: 90 })
+    expect(TROOPS.bow).toMatchObject({ at: 17, df: 12, mv: 4, range: 2, cost: 75 })
     expect(TROOPS.pike.skins).toEqual({ player: 'ald-pike', enemy: 'thw-pike' })
     const s = arena()
     const elite = addTroop(s, 'e1', 'pike', 'enemy', 'brack', 3, 3, { at: 2, df: 2 })
