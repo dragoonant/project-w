@@ -1,0 +1,11 @@
+.pw-settings { padding: 20px 24px; width: min(460px, 100%); }
+.pw-set-row { display: grid; grid-template-columns: 120px 1fr 34px; align-items: center; gap: 12px; margin: 14px 0; }
+.pw-set-label { font-weight: 700; }
+.pw-set-val { text-align: right; font-variant-numeric: tabular-nums; color: var(--pw-ink-soft); }
+.pw-set-row input[type='range'] { width: 100%; accent-color: var(--pw-brass); height: 28px; }
+.pw-seg { grid-column: 2 / 4; display: flex; border: 2px solid var(--pw-brass); border-radius: 10px; overflow: hidden; }
+.pw-seg-btn { flex: 1; border: 0; padding: 8px 4px; font: inherit; font-weight: 700; color: var(--pw-ink); background: rgba(255, 255, 255, 0.35); cursor: pointer; min-height: 40px; }
+.pw-seg-btn + .pw-seg-btn { border-left: 2px solid var(--pw-brass); }
+.pw-seg-btn.on { background: var(--pw-amber); color: #3a1d00; }
+.pw-set-actions { display: flex; justify-content: center; margin-top: 8px; }
+@media (max-width: 480px) { .pw-set-row { grid-template-columns: 1fr 34px; } .pw-set-label { grid-column: 1 / 3; } .pw-set-row input { grid-column: 1; } .pw-seg { grid-column: 1 / 3; } }

@@ -1,0 +1,20 @@
+.pw-portrait {
+  width: var(--pw-pw, 120px);
+  aspect-ratio: 3 / 4;
+  flex: none;
+  border: 3px solid var(--pw-brass);
+  border-radius: 12px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, var(--pw-c1), var(--pw-c2));
+  box-shadow: 0 0 0 2px var(--pw-brass-dark), 0 6px 14px rgba(5, 3, 25, 0.5);
+  display: grid;
+  place-items: center;
+}
+.pw-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pw-portrait-initial {
+  font-family: var(--pw-font-title);
+  font-size: calc(var(--pw-pw, 120px) * 0.5);
+  font-weight: 700;
+  color: rgba(255, 240, 200, 0.92);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4);
+}
