@@ -5,7 +5,8 @@
 .bt-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 46%, rgba(0,0,0,0) 52%, rgba(14,7,3,0.55) 100%); }
 .bt-hud { position: absolute; inset: 0; pointer-events: none; }
 .bt-hud > * { pointer-events: none; }
-.bt-hud button, .bt-hud .bt-panel, .bt-hud .bt-modal, .bt-hud .bt-confirm { pointer-events: auto; }
+/* .pw-overlay is the story dialogue drawn over the battle: a tap anywhere on it must advance the line. */
+.bt-hud button, .bt-hud .bt-panel, .bt-hud .bt-modal, .bt-hud .bt-confirm, .bt-hud .pw-overlay { pointer-events: auto; }
 .bt-loading { position: absolute; inset: 0; display: grid; place-items: center; color: #f6e8c6; font-size: 20px; letter-spacing: 0.04em; }
 
 .bt-panel { background: linear-gradient(180deg, rgba(248,238,212,0.96), rgba(236,222,186,0.96)); border: 2px solid var(--pw-brass, #c9962e); border-radius: 10px; box-shadow: 0 4px 14px rgba(10,5,2,0.5), inset 0 0 0 1px rgba(255,255,255,0.5); padding: 8px 10px; color: var(--pw-ink, #3b2a1a); }

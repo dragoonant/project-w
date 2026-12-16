@@ -251,3 +251,17 @@ test('screenshots: full board and close-up for each stage', async ({ page }) => 
     await shot(page, `board-s${i + 1}-close`)
   }
 })
+
+test('story dialogue over the battle advances on a tap anywhere (not only Space or Skip)', async ({ page }) => {
+  await page.setViewportSize(DESKTOP)
+  await page.goto('/?battle=s1-fennick-ford&anim=instant')
+  const overlay = page.getByTestId('dialogue-overlay')
+  await overlay.waitFor({ timeout: 120_000 })
+  await expect(overlay).toContainText('1/')
+  await page.waitForTimeout(500)
+  // the upper middle of the screen is the dimmed backdrop over the board, away from the box and its buttons
+  const hit = await page.evaluate(([x, y]) => { const e = document.elementFromPoint(x, y); return !!e && !!e.closest('[data-testid="dialogue-overlay"]') }, [DESKTOP.width / 2, DESKTOP.height / 3])
+  expect(hit, 'the dialogue layer must be what a tap on the backdrop hits').toBe(true)
+  await page.mouse.click(DESKTOP.width / 2, DESKTOP.height / 3)
+  await expect(overlay).toContainText('2/')
+})
