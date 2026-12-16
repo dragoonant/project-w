@@ -16,14 +16,13 @@
 | D9 | Animation (rule 15) | Static fused GLBs with procedural motion; no skeletal animation | default | rule 15 |
 | D10 | GPU (rule 10) | Approved for this push on EVILAEGIS (Flux, Hunyuan, Audio Studio); one GPU job at a time; studios stopped at the end (rule 17) | owner, 2026-12-16 | "using our evilaegis' suite of tools" |
 | D11 | Save key (rule 22) | `pw-save` | default | rule 22 |
-| D12 | Hosting (rule 28) | Local `npm run dev` / `npm run build` for now; no GitHub remote or Pages until the owner says so | default | 3d-game-generation `CLAUDE.md` (no remote without the owner's say-so) |
+| D12 | Hosting (rule 28) | All three: public GitHub repo `dragoonant/project-w`, GitHub Pages (https://dragoonant.github.io/project-w/, Actions source, Vite `base: './'`), and a private claude.ai Artifact of the same build | owner, 2026-12-16 | "Make all 3 please repo pages and artifact" |
 | D13 | Story, cast and names | As written in `docs/GAME-DESIGN.md` section 4; all placeholders | default | |
 
 ## 2. Open questions (each with a default; never blocks work)
 | # | Question | Recommended default (in use) | Asked | Answer |
 |---|---|---|---|---|
 | Q1 | Final title and names | Placeholders in `GAME-DESIGN.md` | not yet | |
-| Q2 | Publish (GitHub repo, Pages, private Artifact)? | Local only | not yet | |
 | Q3 | Presentation concept yes/no | D7 | not yet | |
 
 ## 3. Standing rules adopted
