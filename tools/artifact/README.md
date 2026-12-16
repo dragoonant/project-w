@@ -17,3 +17,8 @@ Notes:
 - Saves use `localStorage` (`pw-save`, `pw-settings`, `pw-cleared`). If the Artifact sandbox refuses storage, the title screen says so and the game still plays, without Continue.
 - Audio unlocks on the first tap or click; nothing plays before that.
 - Check the size of `dist/assets/audio` first: music and voice are the bulk of the build.
+
+## What actually worked (2026-12-16)
+- The Artifact host does not serve `.glb`. Publish every other file of `dist/` with the same layout, then upload each model as an artifact asset (the artifact must declare the `assets` capability). Each upload returns a blob id; the model is then served at `/_blob/<id>`.
+- `blobs.json` here maps model slug to blob id. After `npm run build`, run `node tools/artifact/make-manifest.mjs`: it writes `tools/out/artifact/assets/manifest.json` with every model `file` rewritten to `/_blob/<id>`. Publish that file as `assets/manifest.json` in place of the one in `dist/`. `assetUrl()` passes absolute and `/_blob/` paths through unchanged.
+- A code-only update republishes `index.html`, the hashed `dist/assets/*.js|css` files and that manifest, and removes the old hashed bundles. Models only need a new upload (and a new id in `blobs.json`) when a GLB changes.

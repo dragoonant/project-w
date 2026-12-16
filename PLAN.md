@@ -33,9 +33,9 @@
 |---|---|---|---|
 | M0 | Design, spec, asset contract | `docs/GAME-DESIGN.md`, `docs/spec/10-rules.md`, `docs/ASSETS.md` | done 2026-12-16 |
 | M1 | Scaffold, data, pure engine, AI, sim | tests by rule id; sim and fuzz clean; AI-4 bench | done 2026-12-16 (bench table in `STATUS.md`) |
-| M2 | Assets | manifest filled: figures, portraits, scenes, music, SFX, voice | |
-| M3 | Client: campaign of three stages, story scenes, muster, save/Continue | playable start to credits in a browser, e2e green | |
-| M4 | Verify and report | screenshots, `STATUS.md`, KB entry | |
+| M2 | Assets | manifest filled: figures, portraits, scenes, music, SFX, voice | done 2026-12-16 |
+| M3 | Client: campaign of three stages, story scenes, muster, save/Continue | playable start to credits in a browser, e2e green | done 2026-12-16 |
+| M4 | Verify and report | screenshots, `STATUS.md`, KB entry | done 2026-12-16 |
 
 ## 5. Out of scope for now
 Class promotion, items and shops, fog of war, multiplayer, more than three stages, phone performance tiers beyond a working layout.
