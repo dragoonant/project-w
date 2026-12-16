@@ -1,0 +1,10 @@
+node_modules/
+dist/
+e2e-out/
+tools/out/
+test-results/
+playwright-report/
+.env*
+.claude/settings.local.json
+art/raw/
+art/work/
