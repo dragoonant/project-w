@@ -84,7 +84,210 @@
   "portraits": {},
   "scenes": {},
   "textures": {},
-  "music": {},
-  "sfx": {},
-  "voice": {}
+  "music": {
+    "title": {
+      "file": "assets/audio/music/title.mp3",
+      "gain": 1
+    },
+    "story": {
+      "file": "assets/audio/music/story.mp3",
+      "gain": 1
+    },
+    "muster": {
+      "file": "assets/audio/music/muster.mp3",
+      "gain": 1
+    },
+    "battle-1": {
+      "file": "assets/audio/music/battle-1.mp3",
+      "gain": 1
+    },
+    "battle-2": {
+      "file": "assets/audio/music/battle-2.mp3",
+      "gain": 1
+    },
+    "battle-3": {
+      "file": "assets/audio/music/battle-3.mp3",
+      "gain": 1
+    },
+    "victory": {
+      "file": "assets/audio/music/victory.mp3",
+      "gain": 1
+    },
+    "defeat": {
+      "file": "assets/audio/music/defeat.mp3",
+      "gain": 1
+    },
+    "ending": {
+      "file": "assets/audio/music/ending.mp3",
+      "gain": 1
+    }
+  },
+  "sfx": {
+    "ui-click": {
+      "file": "assets/audio/sfx/ui-click.mp3",
+      "gain": 0.6
+    },
+    "ui-confirm": {
+      "file": "assets/audio/sfx/ui-confirm.mp3",
+      "gain": 0.6
+    },
+    "ui-cancel": {
+      "file": "assets/audio/sfx/ui-cancel.mp3",
+      "gain": 0.6
+    },
+    "page-turn": {
+      "file": "assets/audio/sfx/page-turn.mp3",
+      "gain": 0.9
+    },
+    "coin": {
+      "file": "assets/audio/sfx/coin.mp3",
+      "gain": 0.8
+    },
+    "step-foot": {
+      "file": "assets/audio/sfx/step-foot.mp3",
+      "gain": 0.8
+    },
+    "step-horse": {
+      "file": "assets/audio/sfx/step-horse.mp3",
+      "gain": 0.8
+    },
+    "clash-swords": {
+      "file": "assets/audio/sfx/clash-swords.mp3",
+      "gain": 1
+    },
+    "clash-pikes": {
+      "file": "assets/audio/sfx/clash-pikes.mp3",
+      "gain": 1
+    },
+    "arrow-volley": {
+      "file": "assets/audio/sfx/arrow-volley.mp3",
+      "gain": 1
+    },
+    "cavalry-charge": {
+      "file": "assets/audio/sfx/cavalry-charge.mp3",
+      "gain": 1
+    },
+    "firebolt": {
+      "file": "assets/audio/sfx/firebolt.mp3",
+      "gain": 1
+    },
+    "mend": {
+      "file": "assets/audio/sfx/mend.mp3",
+      "gain": 0.9
+    },
+    "rally": {
+      "file": "assets/audio/sfx/rally.mp3",
+      "gain": 1
+    },
+    "briar-lash": {
+      "file": "assets/audio/sfx/briar-lash.mp3",
+      "gain": 1
+    },
+    "squad-destroyed": {
+      "file": "assets/audio/sfx/squad-destroyed.mp3",
+      "gain": 1
+    },
+    "rout": {
+      "file": "assets/audio/sfx/rout.mp3",
+      "gain": 1
+    },
+    "commander-down": {
+      "file": "assets/audio/sfx/commander-down.mp3",
+      "gain": 1
+    },
+    "level-up": {
+      "file": "assets/audio/sfx/level-up.mp3",
+      "gain": 0.9
+    },
+    "phase-player": {
+      "file": "assets/audio/sfx/phase-player.mp3",
+      "gain": 0.8
+    },
+    "phase-enemy": {
+      "file": "assets/audio/sfx/phase-enemy.mp3",
+      "gain": 0.8
+    },
+    "victory-sting": {
+      "file": "assets/audio/sfx/victory-sting.mp3",
+      "gain": 1
+    },
+    "defeat-sting": {
+      "file": "assets/audio/sfx/defeat-sting.mp3",
+      "gain": 1
+    }
+  },
+  "voice": {
+    "nar-prologue": {
+      "file": "assets/audio/voice/nar-prologue.mp3",
+      "text": "In the Tessel Reach, the lanterns keep the roads. Where their light falls, the fields are sweet and travellers come home. Where it fails, the Gloam comes in. This autumn, across the river, the lanterns of the Thornwood began to go dark."
+    },
+    "nar-s1": {
+      "file": "assets/audio/voice/nar-s1.mp3",
+      "text": "Fennick Ford. One bridge, one toll house, one lantern, and a captain sworn in only a week ago. At dawn, green banners came down to the water."
+    },
+    "nar-s2": {
+      "file": "assets/audio/voice/nar-s2.mp3",
+      "text": "The riders took the heart of the Ford's lantern and fled into the Thornwood, where the old trees swallow the road and the light alike."
+    },
+    "nar-s3": {
+      "file": "assets/audio/voice/nar-s3.mp3",
+      "text": "Castle Harrowmere. In its tower burns the Great Lantern, mother of every flame in the Reach. Tonight the Verdant Host holds its gate."
+    },
+    "nar-epilogue": {
+      "file": "assets/audio/voice/nar-epilogue.mp3",
+      "text": "So the wick-bearers went east, and one by one the lanterns of the Thornwood were lit again. But a lantern does not simply go out. Someone had been snuffing them."
+    },
+    "rowan-1": {
+      "file": "assets/audio/voice/rowan-1.mp3",
+      "text": "Hold the line! For the Ford!"
+    },
+    "rowan-2": {
+      "file": "assets/audio/voice/rowan-2.mp3",
+      "text": "With me!"
+    },
+    "rowan-3": {
+      "file": "assets/audio/voice/rowan-3.mp3",
+      "text": "Not one step back."
+    },
+    "mirelle-1": {
+      "file": "assets/audio/voice/mirelle-1.mp3",
+      "text": "Mind your eyebrows."
+    },
+    "mirelle-2": {
+      "file": "assets/audio/voice/mirelle-2.mp3",
+      "text": "Let there be light."
+    },
+    "mirelle-3": {
+      "file": "assets/audio/voice/mirelle-3.mp3",
+      "text": "Stand still, this only stings a little."
+    },
+    "osk-1": {
+      "file": "assets/audio/voice/osk-1.mp3",
+      "text": "Ride them down!"
+    },
+    "osk-2": {
+      "file": "assets/audio/voice/osk-2.mp3",
+      "text": "Old bones, same lance."
+    },
+    "brack-1": {
+      "file": "assets/audio/voice/brack-1.mp3",
+      "text": "Take the bridge!"
+    },
+    "sable-1": {
+      "file": "assets/audio/voice/sable-1.mp3",
+      "text": "You ride well. Not well enough."
+    },
+    "ysolt-1": {
+      "file": "assets/audio/voice/ysolt-1.mp3",
+      "text": "The dark is patient."
+    },
+    "morrow-1": {
+      "file": "assets/audio/voice/morrow-1.mp3",
+      "text": "My people are out of time!"
+    },
+    "morrow-2": {
+      "file": "assets/audio/voice/morrow-2.mp3",
+      "text": "Then come and take it back."
+    }
+  }
 }
