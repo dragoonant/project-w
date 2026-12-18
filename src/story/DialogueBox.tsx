@@ -28,6 +28,8 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
   const line = lines[Math.min(index, lines.length - 1)] as StoryLine
   const len = line.text.length
   const finished = useRef(false)
+  // The running typewriter frame, so a tap can stop it: otherwise its next frame overwrites the completed line.
+  const typing = useRef(0)
 
   const finish = useCallback(() => {
     if (finished.current) return
@@ -42,14 +44,13 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
     const cps = anim === 'fast' ? 140 : 58
     const t0 = performance.now()
     setShown(0)
-    let raf = 0
     const tick = (t: number): void => {
       const n = Math.min(len, Math.floor(((t - t0) / 1000) * cps))
       setShown(n)
-      if (n < len) raf = requestAnimationFrame(tick)
+      typing.current = n < len ? requestAnimationFrame(tick) : 0
     }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
+    typing.current = requestAnimationFrame(tick)
+    return () => { cancelAnimationFrame(typing.current); typing.current = 0 }
   }, [index, len, anim])
 
   // Voice and background per line.
@@ -62,7 +63,7 @@ export function DialogueBox({ lines, onDone, onLine, skipLabel = 'Skip' }: Dialo
 
   const advance = useCallback(() => {
     if (confirmSkip || backlog) return
-    if (shown < len) { setShown(len); return }
+    if (shown < len) { cancelAnimationFrame(typing.current); typing.current = 0; setShown(len); return }
     audio.sfx('page-turn')
     if (index + 1 >= lines.length) finish()
     else setIndex(index + 1)

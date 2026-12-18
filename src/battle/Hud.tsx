@@ -255,7 +255,7 @@ export function Hud({ onQuit }: { onQuit(): void }): React.JSX.Element {
       </div>
 
       {banner && <div className={`bt-banner ${banner.kind}`} data-testid="banner"><b>{banner.text}</b>{banner.sub && <small>{banner.sub}</small>}</div>}
-      <Coach />
+      {!scriptId && <Coach />}
 
       <div className="bt-right">
         {preview}

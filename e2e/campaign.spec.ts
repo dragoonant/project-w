@@ -310,3 +310,29 @@ test.describe('rule 24: no text selection on a phone', () => {
     expect(await page.evaluate(() => (getSelection()?.toString() ?? ''))).toBe('')
   })
 })
+
+test.describe('dialogue typing', () => {
+  test('at normal speed a tap completes the typing line and the typewriter does not undo it; the next tap advances', async ({ page }) => {
+    await page.goto('/?e2e')
+    await page.evaluate(() => localStorage.setItem('pw-settings', JSON.stringify({ animSpeed: 'normal' })))
+    await page.reload()
+    await page.getByTestId('new-game').click()
+    await page.getByTestId('dialogue').waitFor()
+    // one evaluate: the tap lands while the line types, and the reading is taken a few frames later without retries
+    const r = await page.evaluate(async () => {
+      const frames = (n: number): Promise<void> => new Promise((res) => { const f = (): void => { if (--n <= 0) res(); else requestAnimationFrame(f) }; requestAnimationFrame(f) })
+      const text = document.querySelector('[data-testid="dialogue-text"]') as HTMLElement
+      const before = text.dataset.complete
+      const t0 = performance.now()
+      ;(document.querySelector('[data-testid="dialogue"]') as HTMLElement).click()
+      await frames(4)
+      return { before, after: text.dataset.complete, ms: performance.now() - t0, len: (text.textContent ?? "").length }
+    })
+    expect(r.before, 'the line must still be typing when tapped').toBe('0')
+    expect(r.ms, 'frames must be quick enough for the reading to mean anything').toBeLessThan(r.len * 10)
+    expect(r.after, 'a tap completes the line and it stays complete').toBe('1')
+    const first = await page.getByTestId('dialogue-text').innerText()
+    await page.getByTestId('dialogue').click({ position: { x: 300, y: 200 } })
+    await expect(page.getByTestId('dialogue-text')).not.toHaveText(first)
+  })
+})
