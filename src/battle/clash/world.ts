@@ -4,7 +4,7 @@ import {
   AdditiveBlending, Color, DirectionalLight, Fog, Group, HemisphereLight, Mesh, MeshBasicMaterial, MeshStandardMaterial, PlaneGeometry, PointLight, RingGeometry, Sprite, SpriteMaterial,
   type Material, type PerspectiveCamera, type Scene,
 } from 'three'
-import { getKit, figureHeight, isTroopSkin, TROOP_SCALE } from '../assets'
+import { getKit, figureHeight } from '../assets'
 import { buildEnvironment, type Environment } from './env'
 import { blobTexture, clamp01, col, easeOutC, fxKit, glowTexture, lerp, smooth, type FxKit } from './fx'
 import type { ClashSpec, Fighter, SideName } from './spec'
@@ -71,10 +71,8 @@ export class Figure {
     this.slotDx = slotDx
     this.phase = phase
     const kit = getKit(f.skin)
-    // everyone is drawn at the same human scale here: a commander stands a head taller than a foot soldier, not twice the size
-    // (on the map a commander is a bigger playing piece; 0.95 is the listed height of a commander on foot, mounted ones list more)
-    const soldier = 0.55 * TROOP_SCALE * 3.5
-    this.height = (isTroopSkin(f.skin) ? figureHeight(f.skin) * 3.5 : soldier * 1.2 * (figureHeight(f.skin) / 0.95)) * scaleK
+    // same human scale as the map: a commander stands about a head taller than a foot soldier
+    this.height = figureHeight(f.skin) * 3.5 * scaleK
     for (const part of kit.parts) {
       const m = (part.material as MeshStandardMaterial).clone()
       if (f.elite) m.color.multiply(col('#ffe9b0'))

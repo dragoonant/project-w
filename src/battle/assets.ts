@@ -12,8 +12,10 @@ export interface Kit { parts: KitPart[]; glb: boolean }
 
 /** Height in tile units when the manifest has no entry (docs/ASSETS.md). */
 const DEFAULT_HEIGHT: Record<string, number> = { rowan: 0.95, mirelle: 0.95, osk: 1.15, brack: 0.95, sergeant: 0.95, sable: 1.15, ysolt: 0.95, morrow: 1.05 }
-/** Squad figures are drawn at this fraction of their listed height so that ten fit in a tile and commanders clearly stand out. */
+/** Squad figures are drawn at this fraction of their listed height so that ten fit in a tile. */
 export const TROOP_SCALE = 0.7
+/** Commanders are drawn at the same human scale as their soldiers, about a head taller (0.95 listed -> 0.475 against a 0.385 foot soldier). Their ring and gold badge mark them out, not their size. */
+export const COMMANDER_SCALE = 0.5
 
 const kits = new Map<string, Kit>()
 const failed = new Set<string>()
@@ -25,7 +27,7 @@ export const isTroopSkin = (slug: string): boolean => /^(ald|thw)-/.test(slug)
 /** Drawn height (tile units) for a unit with this skin. */
 export function figureHeight(slug: string): number {
   const listed = manifest?.models[slug]?.height ?? (isTroopSkin(slug) ? (slug.endsWith('rider') ? 0.7 : 0.55) : DEFAULT_HEIGHT[slug] ?? 0.95)
-  return isTroopSkin(slug) ? listed * TROOP_SCALE : listed
+  return listed * (isTroopSkin(slug) ? TROOP_SCALE : COMMANDER_SCALE)
 }
 
 function bake(mesh: Mesh, yaw: number): BufferGeometry {

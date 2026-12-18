@@ -23,7 +23,7 @@ async function setStrength(id: string, to: number, floatText: string | null, col
   const v = vis.get(id)
   if (!v) return
   const from = v.shown
-  if (floatText) void addFx({ kind: 'float', x: v.x, y: v.y, text: floatText, color, h: v.kind === 'commander' ? 1.3 : 0.9 }, 1100)
+  if (floatText) void addFx({ kind: 'float', x: v.x, y: v.y, text: floatText, color, h: 0.9 }, 1100)
   if (to < from) {
     v.flash = 1
     const falling: Promise<void>[] = []
