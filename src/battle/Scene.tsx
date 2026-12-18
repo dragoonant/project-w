@@ -10,6 +10,7 @@ import { Effects } from './Effects'
 import { BoardCamera } from './camera'
 import { setHover, tapTile, useBattle } from './game'
 import { vis, cameraHooks } from './vis'
+import { useClash } from './clash/ClashStage'
 import { figureHeight } from './assets'
 import { tileX, tileZ, topOf, terrainAt } from './layout'
 
@@ -100,8 +101,10 @@ export function Scene({ map, focus }: { map: MapState; focus: { x: number; y: nu
   const extent = Math.max(map.w, map.h) * 0.75
   const small = typeof window !== 'undefined' && window.innerWidth < 700
   const ready = useBattle((s) => s.ready)
+  const paused = useClash((s) => s.boardPaused)
   return (
     <Canvas
+      frameloop={paused ? 'never' : 'always'}
       shadows={{ type: PCFSoftShadowMap }}
       dpr={[1, small ? 1.5 : 2]}
       gl={{ antialias: true, powerPreference: 'high-performance', toneMapping: ACESFilmicToneMapping, toneMappingExposure: 1.1 }}

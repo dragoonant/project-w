@@ -146,12 +146,16 @@ function Coach(): React.JSX.Element | null {
 function Menu({ onQuit }: { onQuit(): void }): React.JSX.Element {
   const [confirm, setConfirm] = useState(false)
   const speed = useSettings((s) => s.animSpeed)
+  const scenes = useSettings((s) => s.battleScenes)
   return (
     <div className="bt-modal" role="dialog" aria-label="Battle menu">
       <div className="bt-panel bt-menu">
         <h2>Menu</h2>
         <div className="bt-menu-row"><span>Animation speed</span>
           <div className="bt-seg">{(['normal', 'fast', 'instant'] as AnimSpeed[]).map((v) => <button key={v} className={`bt-btn ${speed === v ? 'primary' : ''}`} onClick={() => useSettings.getState().setAnimSpeed(v)}>{v[0]?.toUpperCase()}{v.slice(1)}</button>)}</div>
+        </div>
+        <div className="bt-menu-row"><span>Battle scenes</span>
+          <div className="bt-seg">{([true, false] as const).map((on) => <button key={String(on)} data-testid={`menu-scenes-${on ? 'on' : 'off'}`} className={`bt-btn ${scenes === on ? 'primary' : ''}`} onClick={() => useSettings.getState().setBattleScenes(on)}>{on ? 'On' : 'Off'}</button>)}</div>
         </div>
         <div className="bt-menu-row"><span>Controls</span><small>Wheel zoom, right-drag turn and tilt, middle-drag pan, left tap picks. Touch: drag pans, pinch zooms and twists.</small></div>
         {!confirm ? (

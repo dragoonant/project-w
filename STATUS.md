@@ -13,6 +13,7 @@
 | Client (`src/app`, `src/story`, `src/battle`, `src/audio`, `src/ui`) | title, story scenes, muster, 3D battle board, result, credits, settings | `e2e/battle.config.ts` 11 tests, `e2e/campaign.config.ts` 12 tests; only stage 1 is played end to end through the shell by e2e, stages 2 and 3 by the bot on the battle screen |
 | Save/Continue (rule 22) | engine side done (`serialize`, `replay`, envelope in `src/campaign/save.ts`); screens belong to the client | `tests/campaign` SAVE-1 |
 | Rules 24-27 | done in `src/battle` | battle e2e tests named by rule |
+| Battle scene (`src/battle/clash`) | full-screen cut-away for every clash and spell with results: second R3F canvas, per-terrain ground, melee/ranged/commander/magic choreography, Skip/tap/Space, Settings "Battle scenes" On/Off, none at `instant`; `?clashdemo=<kind>` dev page | `e2e/battle.config.ts` "battle scenes" tests; frames `docs/status/clash-*.png` (software GL, not timed on real hardware) |
 | Art, audio | 16 figures, 7 portraits, 6 scenes, 9 music, 23 sfx, 18 voice lines, all from the local studios; **audio not verified by ear** (listen at `assets/sounds.html`) | `public/assets/manifest.json` |
 | Hosting | https://dragoonant.github.io/project-w/ (Actions deploy on push to `main`); private Artifact (`tools/artifact/README.md`) | deploy run green 2026-12-16 |
 

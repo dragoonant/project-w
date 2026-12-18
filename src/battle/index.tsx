@@ -6,6 +6,7 @@ import type { Action, GameSetup, Side } from '../engine'
 import type { BattleSave, BattleResult } from './types'
 import { Scene, viewApi } from './Scene'
 import { Hud } from './Hud'
+import { ClashStage, clashApi } from './clash/ClashStage'
 import { preloadSlugs, stageSlugs } from './assets'
 import { setAnimOverride } from './deps'
 import { timeScale, addFx } from './vis'
@@ -74,6 +75,7 @@ export function BattleScreen(props: BattleScreenProps): React.JSX.Element {
       tapTile,
       view: viewApi,
       ready: () => useBattle.getState().ready && !useBattle.getState().presenting,
+      clash: clashApi,
     }
     window.__pw = pw
     return () => { stopBattle(); if (window.__pw === pw) delete window.__pw }
@@ -95,6 +97,7 @@ export function BattleScreen(props: BattleScreenProps): React.JSX.Element {
       ) : (
         <Hud onQuit={() => { stopBattle(); props.onQuitToTitle() }} />
       )}
+      {ready && <ClashStage />}
     </div>
   )
 }

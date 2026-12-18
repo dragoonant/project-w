@@ -40,6 +40,15 @@ export function SettingsPanel(p: { onClose?(): void }): JSX.Element {
           ))}
         </div>
       </div>
+      <div className="pw-set-row">
+        <span className="pw-set-label">Battle scenes</span>
+        <div className="pw-seg" role="group" aria-label="Battle scenes">
+          {([true, false] as const).map((on) => (
+            <button key={String(on)} className={`pw-seg-btn ${s.battleScenes === on ? 'on' : ''}`} aria-pressed={s.battleScenes === on}
+              data-testid={`scenes-${on ? 'on' : 'off'}`} onClick={() => { audio.sfx('ui-click'); s.setBattleScenes(on) }}>{on ? 'On' : 'Off'}</button>
+          ))}
+        </div>
+      </div>
       {p.onClose && <div className="pw-set-actions"><button className="pw-btn primary" data-testid="settings-close" onClick={() => { audio.sfx('ui-confirm'); p.onClose?.() }}>Done</button></div>}
     </div>
   )

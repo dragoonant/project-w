@@ -3,6 +3,8 @@
 import type { GameEvent, State, Pos } from '../engine'
 import { vis, tween, wait, addFx, publishVis, easeOut, makeVis, SLOTS, cameraHooks, isInstant, clearFx } from './vis'
 import { audio } from './deps'
+import { playClash, scenesEnabled } from './clash/ClashStage'
+import { buildCastSpec, buildClashSpec, type SpellResult } from './clash/spec'
 
 export interface DirectorCtx {
   /** state before the batch (names, positions) */
@@ -17,7 +19,7 @@ const tileOf = (id: string): Pos | null => { const v = vis.get(id); return v ? {
 const faceTo = (id: string, p: Pos): void => { const v = vis.get(id); if (v) v.yaw = Math.atan2(p.x - v.x, p.y - v.y) }
 
 /** Strength change on a unit: soldiers fall (or stand up) one by one, the badge counts, a number floats. */
-async function setStrength(id: string, to: number, floatText: string | null, color: string): Promise<void> {
+async function setStrength(id: string, to: number, floatText: string | null, color: string, quick = false): Promise<void> {
   const v = vis.get(id)
   if (!v) return
   const from = v.shown
@@ -26,16 +28,16 @@ async function setStrength(id: string, to: number, floatText: string | null, col
     v.flash = 1
     const falling: Promise<void>[] = []
     if (v.kind === 'troop') for (let i = to; i < from; i++) {
-      const delay = (i - to) * 70
-      falling.push(wait(delay).then(() => tween(520, (t) => { v.slots[i] = t })))
+      const delay = (i - to) * (quick ? 25 : 70)
+      falling.push(wait(delay).then(() => tween(quick ? 200 : 520, (t) => { v.slots[i] = t })))
     }
     v.shown = to
     publishVis()
-    await Promise.all([tween(260, (t) => { v.flash = 1 - t }), ...falling])
+    await Promise.all([tween(quick ? 180 : 260, (t) => { v.flash = 1 - t }), ...falling])
   } else if (to > from) {
     v.shown = to
     const rising: Promise<void>[] = []
-    if (v.kind === 'troop') for (let i = from; i < to; i++) rising.push(wait((i - from) * 60).then(() => tween(320, (t) => { v.slots[i] = 1 - t })))
+    if (v.kind === 'troop') for (let i = from; i < to; i++) rising.push(wait((i - from) * (quick ? 25 : 60)).then(() => tween(quick ? 200 : 320, (t) => { v.slots[i] = 1 - t })))
     await Promise.all(rising)
   }
 }
@@ -63,7 +65,8 @@ export async function presentBatch(events: GameEvent[], ctx: DirectorCtx): Promi
   const state0 = ctx.before
   const typeOf = (id: string): string => vis.get(id)?.type ?? state0.units.find((u) => u.id === id)?.type ?? 'blade'
 
-  for (const e of events) {
+  for (let ei = 0; ei < events.length; ei++) {
+    const e = events[ei] as GameEvent
     switch (e.type) {
       case 'phaseStart': {
         const player = e.side === 'player'
@@ -102,6 +105,22 @@ export async function presentBatch(events: GameEvent[], ctx: DirectorCtx): Promi
         a.hot = 1; d.hot = 1
         cameraHooks.focus([{ x: a.x, y: a.y }, { x: d.x, y: d.y }])
         faceTo(e.attackerId, d); faceTo(e.defenderId, a)
+        // the cut-away battle scene replaces the lunge on the map
+        const clashSpec = scenesEnabled() ? buildClashSpec(e, state0, tileOf) : null
+        if (clashSpec) {
+          await playClash(clashSpec)
+          const sdLoss = e.defenderStrength[0] - e.defenderStrength[1]
+          const saLoss = e.attackerStrength[0] - e.attackerStrength[1]
+          await Promise.all([
+            setStrength(e.defenderId, e.defenderStrength[1], null, '#ff5a4a', true),
+            saLoss > 0 || e.counter ? setStrength(e.attackerId, e.attackerStrength[1], null, '#ff5a4a', true) : Promise.resolve(),
+          ])
+          ctx.feed(`${aName} attacks ${dName}: ${dName} loses ${sdLoss}${e.counter ? `, ${aName} loses ${saLoss}` : ''}.`, aSide)
+          await wait(120)
+          a.hot = d.hot = 0
+          cameraHooks.release()
+          break
+        }
         await wait(450)
         audio.sfx(SFX_FOR[typeOf(e.attackerId)] ?? 'clash-swords')
         const dx = d.x - a.x
@@ -149,6 +168,36 @@ export async function presentBatch(events: GameEvent[], ctx: DirectorCtx): Promi
         const heroBark = ({ firebolt: 'mirelle-2', mend: 'mirelle-3', 'rallying-cry': 'rowan-2', 'briar-lash': 'ysolt-1' } as Record<string, string>)[e.spellId]
         if (heroBark) bark(`cast-${e.spellId}`, heroBark)
         c.hot = 1; t.hot = 1
+        // spell results that follow the cast (damage, heals) belong to the same scene
+        const results: SpellResult[] = []
+        let last = ei
+        for (let j = ei + 1; j < events.length; j++) {
+          const q = events[j] as GameEvent
+          if (q.type === 'spellDamage') results.push({ unitId: q.targetId, kind: 'damage', strength: q.strength })
+          else if (q.type === 'heal' && (q.source === 'mend' || q.source === 'rallying-cry') && q.strength[1] > q.strength[0]) results.push({ unitId: q.unitId, kind: 'heal', strength: q.strength })
+          else if (q.type === 'heal' || q.type === 'mpRegen') continue
+          else break
+          last = j
+        }
+        const castSpec = results.length && scenesEnabled() ? buildCastSpec(e, results, state0, tileOf) : null
+        if (castSpec) {
+          if (e.targetId !== e.unitId) cameraHooks.focus([{ x: c.x, y: c.y }, { x: t.x, y: t.y }])
+          await playClash(castSpec)
+          ctx.feed(`${name(ctx, names, e.unitId)} casts ${e.spellId.replace('-', ' ')}${e.targetId !== e.unitId ? ` on ${name(ctx, names, e.targetId)}` : ''}.`, heroSide.get(e.unitId))
+          for (const r of results) {
+            const rv = vis.get(r.unitId)
+            if (!rv) continue
+            await setStrength(r.unitId, r.strength[1], null, '#ffffff', true)
+            const delta = r.strength[1] - r.strength[0]
+            ctx.feed(delta < 0 ? `${name(ctx, names, r.unitId)} loses ${-delta}.` : `${name(ctx, names, r.unitId)} recovers ${delta}.`, heroSide.get(r.unitId))
+            rv.hot = 0
+          }
+          await wait(120)
+          c.hot = 0; t.hot = 0
+          cameraHooks.release()
+          ei = last
+          break
+        }
         if (e.targetId !== e.unitId) { cameraHooks.focus([{ x: c.x, y: c.y }, { x: t.x, y: t.y }]); faceTo(e.unitId, t) }
         await wait(380)
         const lean = tween(500, (k) => { c.lean = Math.sin(k * Math.PI) * -0.2; c.hop = Math.sin(k * Math.PI) * 0.1 })
@@ -179,6 +228,19 @@ export async function presentBatch(events: GameEvent[], ctx: DirectorCtx): Promi
         if (!v) break
         const gain = e.strength[1] - e.strength[0]
         if (gain <= 0) break
+        if (e.source === 'rally' && scenesEnabled()) {
+          const rs = buildCastSpec({ unitId: e.unitId, spellId: 'rally', targetId: e.unitId, seq: e.seq }, [{ unitId: e.unitId, kind: 'heal', strength: e.strength }], state0, tileOf)
+          if (rs) {
+            cameraHooks.focus([{ x: v.x, y: v.y }])
+            await playClash(rs)
+            await setStrength(e.unitId, e.strength[1], null, '#ffffff', true)
+            ctx.feed(`${name(ctx, names, e.unitId)} recovers ${gain}.`, heroSide.get(e.unitId))
+            v.hot = 0
+            cameraHooks.release()
+            if ((events[ei + 1] as GameEvent | undefined)?.type === 'rallied') ei++
+            break
+          }
+        }
         void addFx({ kind: 'heal', x: v.x, y: v.y, color: '#8cff9a' }, 700)
         await setStrength(e.unitId, e.strength[1], `+${gain}`, '#7dff8a')
         ctx.feed(`${name(ctx, names, e.unitId)} recovers ${gain}.`, heroSide.get(e.unitId))

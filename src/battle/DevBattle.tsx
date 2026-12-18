@@ -6,10 +6,11 @@ import { makeSetup, newCampaign, recommendedLoadout } from '../campaign'
 import type { CampaignState } from '../campaign'
 import { BattleScreen } from './index'
 import type { BattleSave } from './types'
+import ClashDemo from './clash/demo'
 
 const DEV_SAVE = 'pw-dev-battle'
 
-export function DevBattle(): React.JSX.Element {
+function DevBattleGame(): React.JSX.Element {
   const stageId = new URLSearchParams(location.search).get('battle') || STAGE_ORDER[0] as string
   const setup = useMemo(() => {
     const idx = Math.max(0, STAGE_ORDER.indexOf(stageId))
@@ -37,6 +38,11 @@ export function DevBattle(): React.JSX.Element {
       onQuitToTitle={() => { location.search = '' }}
     />
   )
+}
+
+/** `?clashdemo=<kind>` opens the battle-scene review page instead of a game position. */
+export function DevBattle(): React.JSX.Element {
+  return new URLSearchParams(location.search).has('clashdemo') ? <ClashDemo /> : <DevBattleGame />
 }
 
 export default DevBattle

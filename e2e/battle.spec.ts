@@ -20,6 +20,8 @@ type Pw = {
   hint(): any
   view: { cam: any; tileToScreen(x: number, y: number): { x: number; y: number } | null; unitHeadToScreen(id: string): { x: number; y: number } | null; pickTile(x: number, y: number): { x: number; y: number } | null }
   tapTile(p: { x: number; y: number }): void
+  speed(v: 'normal' | 'fast' | 'instant' | null): void
+  clash: { playing: boolean; count: number; last: any }
 }
 declare global { interface Window { __pw?: Pw } }
 
@@ -58,7 +60,7 @@ for (const stage of STAGES) {
     const errors: string[] = []
     page.on('pageerror', (e) => errors.push(e.message))
     await open(page, stage)
-    await expect(page.locator('canvas')).toHaveCount(1)
+    await expect(page.locator('canvas')).toHaveCount(2) // board + the persistent battle-scene canvas
     await shot(page, `${stage}-full`)
     await sweep(page, `${stage} start`)
 
@@ -264,4 +266,81 @@ test('story dialogue over the battle advances on a tap anywhere (not only Space 
   expect(hit, 'the dialogue layer must be what a tap on the backdrop hits').toBe(true)
   await page.mouse.click(DESKTOP.width / 2, DESKTOP.height / 3)
   await expect(overlay).toContainText('2/')
+})
+
+// ---- battle scenes (cut-away clash scene) ----
+async function attackStage(page: Page, mode: 'normal' | 'instant', extra = ''): Promise<{ target: string; before: number }> {
+  await open(page, 's1-fennick-ford', extra)
+  await page.evaluate(() => window.__pw!.store.setState({ coach: -1 }))
+  const a = await page.evaluate(() => {
+    const pw = window.__pw!
+    const act = pw.legal().find((q: any) => q.type === 'attack')
+    if (!act) return null
+    const t = pw.getState().units.find((u: any) => u.id === act.targetId)
+    return { act, target: act.targetId as string, before: t.strength as number }
+  })
+  if (!a) {
+    // advance until an attack is available
+    for (let i = 0; i < 6; i++) {
+      const has = await page.evaluate(() => !!window.__pw!.legal().find((q: any) => q.type === 'attack'))
+      if (has) break
+      await page.evaluate(() => window.__pw!.dispatch(window.__pw!.hint()))
+    }
+  }
+  const b = await page.evaluate(() => {
+    const pw = window.__pw!
+    const act = pw.legal().find((q: any) => q.type === 'attack')
+    const t = pw.getState().units.find((u: any) => u.id === act.targetId)
+    return { target: act.targetId as string, before: t.strength as number }
+  })
+  if (mode === 'normal') await page.evaluate(() => window.__pw!.speed('normal'))
+  return b
+}
+const fireAttack = (page: Page): Promise<void> => page.evaluate(() => { const pw = window.__pw!; void pw.dispatch(pw.legal().find((q: any) => q.type === 'attack')) })
+
+test.describe('battle scenes', () => {
+  test.setTimeout(240_000)
+  test('normal speed: scene appears, ends, state moved on with the event losses', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
+    const t = await attackStage(page, 'normal')
+    await fireAttack(page)
+    await expect(page.getByTestId('clash-scene')).toBeVisible({ timeout: 60_000 })
+    expect(await page.evaluate(() => window.__pw!.clash.playing)).toBe(true)
+    await expect(page.getByTestId('clash-scene')).toBeHidden({ timeout: 120_000 })
+    await page.waitForFunction(() => !window.__pw!.store.getState().presenting, null, { timeout: 120_000 })
+    const r = await page.evaluate((id) => ({ s: window.__pw!.getState().units.find((u: any) => u.id === id)?.strength ?? 0, last: window.__pw!.clash.last, count: window.__pw!.clash.count }), t.target)
+    expect(r.count).toBeGreaterThan(0)
+    expect(r.s).toBeLessThanOrEqual(t.before)
+    expect(t.before - r.s).toBe(r.last.delta.right)
+    expect(r.last.fell.right).toBe(r.last.delta.right)
+    expect(r.last.fell.left).toBe(r.last.delta.left)
+  })
+  test('a tap skips the scene', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
+    const t = await attackStage(page, 'normal')
+    await fireAttack(page)
+    await expect(page.getByTestId('clash-scene')).toBeVisible({ timeout: 60_000 })
+    await page.mouse.click(640, 400)
+    await expect(page.getByTestId('clash-scene')).toBeHidden({ timeout: 20_000 })
+    await page.waitForFunction(() => !window.__pw!.store.getState().presenting, null, { timeout: 120_000 })
+    const s = await page.evaluate((id) => window.__pw!.getState().units.find((u: any) => u.id === id)?.strength ?? 0, t.target)
+    expect(s).toBeLessThanOrEqual(t.before)
+  })
+  test('no scene with ?anim=instant', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
+    await attackStage(page, 'instant')
+    await fireAttack(page)
+    await page.waitForTimeout(1500)
+    expect(await page.getByTestId('clash-scene').count()).toBe(0)
+    expect(await page.evaluate(() => window.__pw!.clash.count)).toBe(0)
+  })
+  test('no scene with Battle scenes Off', async ({ page }) => {
+    await page.setViewportSize(DESKTOP)
+    await page.addInitScript(() => localStorage.setItem('pw-settings', JSON.stringify({ state: { animSpeed: 'normal', battleScenes: false }, version: 0 })))
+    await attackStage(page, 'normal')
+    await fireAttack(page)
+    await page.waitForFunction(() => !window.__pw!.store.getState().presenting, null, { timeout: 120_000 })
+    expect(await page.getByTestId('clash-scene').count()).toBe(0)
+    expect(await page.evaluate(() => window.__pw!.clash.count)).toBe(0)
+  })
 })

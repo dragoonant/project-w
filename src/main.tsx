@@ -22,7 +22,7 @@ const devLoader = devBattles['./battle/DevBattle.tsx']
 async function start(): Promise<void> {
   await loadManifest()
   const root = createRoot(document.getElementById('root') as HTMLElement)
-  if (q.has('battle') && devLoader) {
+  if ((q.has('battle') || q.has('clashdemo')) && devLoader) {
     const Dev = lazy(async () => {
       const m = await devLoader()
       return { default: (m.default ?? m.DevBattle) as () => React.JSX.Element }
